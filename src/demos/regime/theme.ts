@@ -1,14 +1,5 @@
-export const C = {
-  void: '#0a1124',
-  panel: '#10182e',
-  line: '#222c48',
-  bone: '#e4ddce',
-  dim: '#9c9eac',
-  faint: '#586080',
-  phos: '#f0b46e',
-  ice: '#bfd0ea',
-  red: '#ec5c52',
-} as const;
+import { INK } from '../ink';
+export const C = INK;
 
 export const MINUS = '−';
 

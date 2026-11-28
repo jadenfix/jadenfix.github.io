@@ -318,7 +318,7 @@ export default function CheckerDemo() {
               setPlaying(false);
               setT(tForN(Number(e.target.value)));
             }}
-            className="w-full min-w-[120px] max-w-[260px] accent-[rgb(var(--c-phos))]"
+            className="range w-full min-w-[120px] max-w-[260px]"
             aria-label="Number of trials N"
           />
           <span className="w-[3ch] tabular-nums text-bone">{N}</span>

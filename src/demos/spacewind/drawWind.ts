@@ -3,6 +3,7 @@
  * they drag out, the sonic point, and the sail craft's integrated track.
  */
 import { AU, SOLAR_RADIUS, type SpeedTable, type Track, type WindModel } from './parker.ts';
+import { INK, ink } from '../ink';
 
 export const VIEW_AU = 1.62;
 /** simulated days per wall-clock second: a solar rotation in about 21 s */
@@ -75,23 +76,23 @@ export function drawWind(
 
   // ---- ground
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#0a1124';
+  ctx.fillStyle = INK.void;
   ctx.fillRect(0, 0, w, h);
   const vg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.7);
-  vg.addColorStop(0, 'rgba(22,30,52,0.6)');
-  vg.addColorStop(1, 'rgba(10,17,36,0)');
+  vg.addColorStop(0, ink('well', 0.6));
+  vg.addColorStop(1, ink('void', 0));
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, w, h);
 
   // range rings and bearing ticks
   ctx.lineWidth = 1;
   for (const au of [0.5, 1, 1.5]) {
-    ctx.strokeStyle = au === 1 ? 'rgba(228,221,206,0.16)' : 'rgba(228,221,206,0.07)';
+    ctx.strokeStyle = au === 1 ? ink('bone', 0.16) : ink('bone', 0.07);
     ctx.beginPath();
     ctx.arc(cx, cy, au * AU * s, 0, Math.PI * 2);
     ctx.stroke();
   }
-  ctx.strokeStyle = 'rgba(228,221,206,0.12)';
+  ctx.strokeStyle = ink('bone', 0.12);
   ctx.beginPath();
   for (let k = 0; k < 72; k++) {
     const a = (k / 72) * Math.PI * 2;
@@ -102,7 +103,7 @@ export function drawWind(
   }
   ctx.stroke();
   ctx.font = '10px "IBM Plex Mono", ui-monospace, monospace';
-  ctx.fillStyle = 'rgba(156,158,172,0.75)';
+  ctx.fillStyle = ink('dim', 0.75);
   ctx.textBaseline = 'middle';
   for (const au of [0.5, 1, 1.5]) {
     const a = (-38 * Math.PI) / 180;
@@ -113,7 +114,7 @@ export function drawWind(
   const rc = model.centralMu / (2 * ((1.380649e-23 * (model.protonT + model.electronT)) / 1.67262192369e-27));
   const rcPx = Math.max(3, rc * s);
   ctx.setLineDash([2, 3]);
-  ctx.strokeStyle = 'rgba(191,208,234,0.45)';
+  ctx.strokeStyle = ink('ice', 0.45);
   ctx.beginPath();
   ctx.arc(cx, cy, rcPx, 0, Math.PI * 2);
   ctx.stroke();
@@ -124,7 +125,7 @@ export function drawWind(
     const y0 = cy - rcPx * Math.sin(a);
     const x1 = x0 - 26;
     const y1 = y0 - 26;
-    ctx.strokeStyle = 'rgba(156,158,172,0.4)';
+    ctx.strokeStyle = ink('dim', 0.4);
     ctx.beginPath();
     ctx.moveTo(x0, y0);
     ctx.lineTo(x1, y1);
@@ -153,10 +154,10 @@ export function drawWind(
       first = false;
     }
   }
-  ctx.strokeStyle = 'rgba(191,208,234,0.26)';
+  ctx.strokeStyle = ink('ice', 0.26);
   ctx.lineWidth = 1;
   ctx.stroke(linePath);
-  lay.strokeStyle = 'rgba(191,208,234,0.07)';
+  lay.strokeStyle = ink('ice', 0.07);
   lay.lineWidth = 1.5;
   lay.stroke(linePath);
 
@@ -199,10 +200,10 @@ export function drawWind(
 
   // ---- the star
   const sun = lay.createRadialGradient(cx, cy, 0, cx, cy, 34);
-  sun.addColorStop(0, 'rgba(255,240,215,1)');
-  sun.addColorStop(0.08, 'rgba(244,200,140,0.9)');
-  sun.addColorStop(0.35, 'rgba(240,180,110,0.22)');
-  sun.addColorStop(1, 'rgba(240,180,110,0)');
+  sun.addColorStop(0, ink('glow', 1));
+  sun.addColorStop(0.08, ink('phos', 0.9));
+  sun.addColorStop(0.35, ink('phos', 0.22));
+  sun.addColorStop(1, ink('phos', 0));
   lay.fillStyle = sun;
   lay.beginPath();
   lay.arc(cx, cy, 34, 0, Math.PI * 2);
@@ -214,7 +215,7 @@ export function drawWind(
   const stride = 2;
   ctx.setLineDash([2, 4]);
   ctx.lineWidth = 1.2;
-  ctx.strokeStyle = 'rgba(240,180,110,0.55)';
+  ctx.strokeStyle = ink('phos', 0.55);
   ctx.beginPath();
   for (let i = k; i < track.x.length; i += stride) {
     const [x, y] = toPx(i);
@@ -224,7 +225,7 @@ export function drawWind(
   ctx.stroke();
   ctx.setLineDash([]);
   if (k > 0) {
-    lay.strokeStyle = 'rgba(240,180,110,0.75)';
+    lay.strokeStyle = ink('phos', 0.75);
     lay.lineWidth = 1.2;
     lay.beginPath();
     for (let i = 0; i <= k; i += stride) {
@@ -239,7 +240,7 @@ export function drawWind(
   const [x, y] = toPx(k);
   // sail edge-on: a short bar normal to the sail normal
   const [nx, ny] = craft.normal;
-  ctx.strokeStyle = 'rgba(228,221,206,0.95)';
+  ctx.strokeStyle = ink('bone', 0.95);
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(x - ny * 7, y - nx * 7);
@@ -250,7 +251,7 @@ export function drawWind(
     const fl = Math.hypot(craft.force[0], craft.force[1]) || 1;
     const fx = craft.force[0] / fl;
     const fy = -craft.force[1] / fl;
-    lay.strokeStyle = 'rgba(240,180,110,0.85)';
+    lay.strokeStyle = ink('phos', 0.85);
     lay.beginPath();
     lay.moveTo(x + fx * 5, y + fy * 5);
     lay.lineTo(x + fx * 22, y + fy * 22);
@@ -260,19 +261,19 @@ export function drawWind(
     lay.lineTo(x + fx * 18 + fy * 3, y + fy * 18 - fx * 3);
     lay.stroke();
   }
-  ctx.strokeStyle = 'rgba(240,180,110,0.7)';
+  ctx.strokeStyle = ink('phos', 0.7);
   ctx.beginPath();
   ctx.arc(x, y, 11, 0, Math.PI * 2);
   ctx.stroke();
   const halo = lay.createRadialGradient(x, y, 0, x, y, 9);
-  halo.addColorStop(0, 'rgba(244,236,220,0.95)');
-  halo.addColorStop(0.3, 'rgba(240,180,110,0.5)');
-  halo.addColorStop(1, 'rgba(240,180,110,0)');
+  halo.addColorStop(0, ink('glow', 0.95));
+  halo.addColorStop(0.3, ink('phos', 0.5));
+  halo.addColorStop(1, ink('phos', 0));
   lay.fillStyle = halo;
   lay.beginPath();
   lay.arc(x, y, 9, 0, Math.PI * 2);
   lay.fill();
-  ctx.fillStyle = 'rgba(228,221,206,0.8)';
+  ctx.fillStyle = ink('bone', 0.8);
   ctx.textAlign = x > cx + 60 ? 'right' : 'left';
   ctx.fillText(craft.label, x + (x > cx + 60 ? -14 : 14), y + (y > cy ? 14 : -14));
   ctx.textAlign = 'left';

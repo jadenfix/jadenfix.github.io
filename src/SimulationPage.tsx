@@ -198,7 +198,7 @@ export default function SimulationPage() {
                   <a href={`${PDF}${p.slug}.pdf`} target="_blank" rel="noreferrer" className="group grid grid-cols-[84px_1fr] gap-5 sm:grid-cols-[112px_1fr] sm:gap-7">
                     <span className="relative block overflow-hidden border border-line bg-panel">
                       <img
-                        src={`${PDF}${p.slug}.jpg`}
+                        src={`${PDF}${p.slug}.webp`}
                         alt=""
                         loading="lazy"
                         className="block aspect-[453/640] w-full object-cover object-top opacity-80 transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.04] group-hover:opacity-100"

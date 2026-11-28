@@ -4,6 +4,7 @@
  * additively into a layer that is also blurred for glow.
  */
 import { TRAIL_CAP, type Belt } from './belt.ts';
+import { INK, ink } from '../ink';
 
 export type Camera = { az: number; el: number };
 
@@ -75,11 +76,11 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
 
   // ---- background
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#0a1124';
+  ctx.fillStyle = INK.void;
   ctx.fillRect(0, 0, w, h);
   const vg = ctx.createRadialGradient(p.cx, p.cy, 0, p.cx, p.cy, Math.max(w, h) * 0.7);
-  vg.addColorStop(0, 'rgba(22,30,52,0.55)');
-  vg.addColorStop(1, 'rgba(10,17,36,0)');
+  vg.addColorStop(0, ink('well', 0.55));
+  vg.addColorStop(1, ink('void', 0));
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, w, h);
 
@@ -93,7 +94,7 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     const sx = p.cx + (xr / dz) * p.f * 0.09;
     const sy = p.cy - (up / dz) * p.f * 0.09;
     if (sx < 0 || sy < 0 || sx > w || sy > h) continue;
-    ctx.fillStyle = `rgba(191,208,234,${st.a})`;
+    ctx.fillStyle = ink('ice', st.a);
     ctx.fillRect(sx, sy, 1, 1);
   }
 
@@ -123,7 +124,7 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
       }
       const far = back / (N + 1) > 0;
       const a = (home ? 0.2 : 0.11) * (far ? 0.5 : 1);
-      ctx.strokeStyle = `rgba(228,221,206,${a})`;
+      ctx.strokeStyle = ink('bone', a);
       ctx.stroke();
     }
   }
@@ -132,8 +133,8 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
   const rE = p.f / Math.sqrt(D * D - 1);
   // a thin limb of atmosphere
   const at = ctx.createRadialGradient(p.cx, p.cy, rE * 0.98, p.cx, p.cy, rE * 1.22);
-  at.addColorStop(0, 'rgba(191,208,234,0.16)');
-  at.addColorStop(1, 'rgba(191,208,234,0)');
+  at.addColorStop(0, ink('ice', 0.16));
+  at.addColorStop(1, ink('ice', 0));
   ctx.fillStyle = at;
   ctx.beginPath();
   ctx.arc(p.cx, p.cy, rE * 1.22, 0, Math.PI * 2);
@@ -145,15 +146,15 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
   const ll = Math.hypot(lx, ly) || 1;
   const lit = Math.min(1, ll / (rE * 3));
   const body = ctx.createRadialGradient(p.cx + (lx / ll) * rE * 0.45 * lit, p.cy + (ly / ll) * rE * 0.45 * lit, rE * 0.05, p.cx, p.cy, rE);
-  body.addColorStop(0, '#22211e');
-  body.addColorStop(0.6, '#141412');
-  body.addColorStop(1, '#0c1428');
+  body.addColorStop(0, INK.line);
+  body.addColorStop(0.6, INK.well);
+  body.addColorStop(1, INK.panel);
   ctx.fillStyle = body;
   ctx.beginPath();
   ctx.arc(p.cx, p.cy, rE, 0, Math.PI * 2);
   ctx.fill();
   // graticule on the near hemisphere
-  ctx.strokeStyle = 'rgba(191,208,234,0.13)';
+  ctx.strokeStyle = ink('ice', 0.13);
   ctx.beginPath();
   const onNear = (x: number, y: number, z: number) => {
     project(p, x, y, z, tmp);
@@ -188,12 +189,12 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     }
   }
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(191,208,234,0.32)';
+  ctx.strokeStyle = ink('ice', 0.32);
   ctx.beginPath();
   ctx.arc(p.cx, p.cy, rE, 0, Math.PI * 2);
   ctx.stroke();
   // dipole axis stubs out of the poles
-  ctx.strokeStyle = 'rgba(228,221,206,0.28)';
+  ctx.strokeStyle = ink('bone', 0.28);
   ctx.beginPath();
   for (const sgn of [1, -1]) {
     project(p, 0, 0, sgn * 1.02, tmp);
@@ -254,7 +255,7 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     }
     const last = len - 1;
     if (!ph[last]) {
-      lay.fillStyle = 'rgba(244,236,220,0.9)';
+      lay.fillStyle = ink('glow', 0.9);
       lay.beginPath();
       lay.arc(px[last], py[last], 1.5, 0, Math.PI * 2);
       lay.fill();
@@ -266,9 +267,9 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     const k = fl.age / 2.2;
     const rad = 3 + 16 * Math.sqrt(k);
     const g = lay.createRadialGradient(tmp[0], tmp[1], 0, tmp[0], tmp[1], rad);
-    g.addColorStop(0, `rgba(236,92,82,${(0.85 * (1 - k)).toFixed(3)})`);
-    g.addColorStop(0.4, `rgba(240,180,110,${(0.25 * (1 - k)).toFixed(3)})`);
-    g.addColorStop(1, 'rgba(236,92,82,0)');
+    g.addColorStop(0, ink('red', (0.85 * (1 - k)).toFixed(3)));
+    g.addColorStop(0.4, ink('phos', (0.25 * (1 - k)).toFixed(3)));
+    g.addColorStop(1, ink('red', 0));
     lay.fillStyle = g;
     lay.beginPath();
     lay.arc(tmp[0], tmp[1], rad, 0, Math.PI * 2);

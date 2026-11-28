@@ -321,10 +321,10 @@ function TrialLog({ run }: { run: BellRun }) {
         rows.map((r) => (
           <div key={r.k}>
             <div className="truncate text-ice">
-              {r.text} <span className={r.win ? 'text-[#8fb59a]' : 'text-faint'}>{r.win ? 'win' : 'loss'}</span>
+              {r.text} <span className={r.win ? 'text-green' : 'text-faint'}>{r.win ? 'win' : 'loss'}</span>
             </div>
             <div className="truncate text-phos/90">
-              local model, same settings: {r.lhv} <span className={r.lwin ? 'text-[#8fb59a]' : 'text-faint'}>{r.lwin ? 'win' : 'loss'}</span>
+              local model, same settings: {r.lhv} <span className={r.lwin ? 'text-green' : 'text-faint'}>{r.lwin ? 'win' : 'loss'}</span>
             </div>
           </div>
         ))

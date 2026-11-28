@@ -6,9 +6,10 @@ export default {
   theme: {
     extend: {
       // the palette follows the time of day (src/palette.ts, written to :root by
-      // src/theme.ts) as RGB triplets, so opacity modifiers like bg-phos/10 work
+      // src/theme.ts) as RGB triplets, so opacity modifiers like bg-phos/10 work.
+      // The last five are the demos' own steps and states (src/demos/ink.ts).
       colors: Object.fromEntries(
-        ['void', 'panel', 'line', 'bone', 'dim', 'faint', 'phos', 'ice'].map((k) => [k, `rgb(var(--c-${k}) / <alpha-value>)`]),
+        ['void', 'panel', 'line', 'bone', 'dim', 'faint', 'phos', 'ice', 'well', 'rule', 'mute', 'red', 'green'].map((k) => [k, `rgb(var(--c-${k}) / <alpha-value>)`]),
       ),
       fontFamily: {
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],

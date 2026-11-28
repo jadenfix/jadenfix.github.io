@@ -7,7 +7,7 @@ import { Tree, type RowState } from './replay/Tree';
 type Phase = 'idle' | 'plan' | 'replay' | 'diff';
 type Step = Fork['steps'][number];
 
-const BTN = 'whitespace-nowrap py-1 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+const BTN = 'toggle text-left';
 const ROWS_FALLBACK = 15;
 const STEP_MS = 760;
 const fmtDur = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
@@ -285,7 +285,7 @@ function Demo({ data, visible, reduce }: { data: ReplayData; visible: boolean; r
             </div>
             <div className="space-y-0.5 px-3 py-1.5 text-[11px] leading-[1.6]">
               <div className="line-clamp-2 text-faint">
-                <span className="text-[#ec5c52]/80">- </span>
+                <span className="text-red/80">- </span>
                 {fork.before}
               </div>
               <div className="line-clamp-2 text-bone">
@@ -440,8 +440,8 @@ function Demo({ data, visible, reduce }: { data: ReplayData; visible: boolean; r
                   </div>
                 ) : (
                   <div key={i} className="grid grid-cols-2">
-                    <span className="truncate bg-[#ec5c52]/[0.07] px-2 text-[#ec5c52]/90">{r.a ?? ' '}</span>
-                    <span className="truncate border-l border-line bg-[#8fb59a]/[0.08] px-2 text-[#8fb59a]">{r.b ?? ' '}</span>
+                    <span className="truncate bg-red/[0.07] px-2 text-red/90">{r.a ?? ' '}</span>
+                    <span className="truncate border-l border-line bg-green/[0.08] px-2 text-green">{r.b ?? ' '}</span>
                   </div>
                 ),
               )}

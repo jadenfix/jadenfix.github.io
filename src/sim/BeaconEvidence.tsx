@@ -90,7 +90,7 @@ export default function BeaconEvidence({ beacon }: { beacon: Beacon }) {
             step={0.0005}
             value={delta}
             onChange={(e) => setDelta(Number(e.target.value))}
-            className="mt-2 w-full accent-[rgb(var(--c-phos))]"
+            className="range mt-2 block w-full"
             aria-label="Renderer bias"
           />
           <span className="relative mt-1 block h-3 text-[10px] text-faint">

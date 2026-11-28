@@ -1,6 +1,7 @@
-export const PHOS = '#f0b46e';
-export const ICE = '#bfd0ea';
-export const RED = '#ec5c52';
-export const BONE = '#e4ddce';
-export const FAINT = '#586080';
-export const LINE = '#222c48';
+import { INK } from '../ink';
+export const PHOS = INK.phos;
+export const ICE = INK.ice;
+export const RED = INK.red;
+export const BONE = INK.bone;
+export const FAINT = INK.faint;
+export const LINE = INK.line;

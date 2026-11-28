@@ -202,7 +202,7 @@ function Readout({ data, hover, mode }: { data: Prepared | null; hover: number |
     ['below prior high', dd, 'text-bone'],
     [`p(bear) ${mode}`, prob, 'text-phos'],
     ['1-mo fcst / persist', fc, 'text-bone'],
-    ['dated / real time', dated, inBear ? 'text-[#ec5c52]' : 'text-bone'],
+    ['dated / real time', dated, inBear ? 'text-red' : 'text-bone'],
   ];
 
   return (

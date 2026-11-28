@@ -124,7 +124,7 @@ export default function BellAnytime({ delft }: { delft: Delft }) {
           <button type="button" onClick={() => setPlaying((p) => !p)} className="text-bone transition-colors hover:text-phos">
             [ {playing ? 'pause' : n >= N ? 'replay' : 'play'} ]
           </button>
-          <input type="range" min={0} max={N} value={n} onChange={(e) => (setPlaying(false), setN(Number(e.target.value)))} className="w-[160px] accent-[rgb(var(--c-phos))] sm:w-[220px]" aria-label="Trial" />
+          <input type="range" min={0} max={N} value={n} onChange={(e) => (setPlaying(false), setN(Number(e.target.value)))} className="range w-[160px] sm:w-[220px]" aria-label="Trial" />
         </div>
         <div className="grid grid-cols-4 gap-5 sm:text-right">
           <span className="text-faint">

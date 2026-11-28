@@ -14,16 +14,9 @@ const SECONDS_PER_ORBIT = 6.5;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-const RANGE =
-  'block h-5 w-full cursor-pointer appearance-none bg-transparent focus:outline-none ' +
-  '[&::-webkit-slider-runnable-track]:h-px [&::-webkit-slider-runnable-track]:bg-[#2f3a5c] ' +
-  '[&::-webkit-slider-thumb]:-mt-[5px] [&::-webkit-slider-thumb]:h-[11px] [&::-webkit-slider-thumb]:w-[11px] [&::-webkit-slider-thumb]:appearance-none ' +
-  '[&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-phos [&::-webkit-slider-thumb]:bg-void ' +
-  '[&::-moz-range-track]:h-px [&::-moz-range-track]:bg-[#2f3a5c] ' +
-  '[&::-moz-range-thumb]:h-[9px] [&::-moz-range-thumb]:w-[9px] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-phos [&::-moz-range-thumb]:bg-void ' +
-  'focus-visible:[&::-webkit-slider-thumb]:bg-phos focus-visible:[&::-moz-range-thumb]:bg-phos';
+const RANGE = 'range block w-full';
 
-const TOGGLE = 'whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+const TOGGLE = 'toggle';
 
 export default function OrbitLab() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -181,7 +174,7 @@ export default function OrbitLab() {
       on: !orbit.stable && !whirl,
       body: (
         <>
-          <span className="text-[#ec5c52]">No stable orbit</span>: p &lt; 6 + 2e = {sep.toFixed(2)}. The potential barrier now sits outside r_p, so nothing
+          <span className="text-red">No stable orbit</span>: p &lt; 6 + 2e = {sep.toFixed(2)}. The potential barrier now sits outside r_p, so nothing
           turns the particle around and it spirals in. In the far observer&apos;s time it never quite crosses r = 2M; it slows and its light reddens away.
         </>
       ),
@@ -191,7 +184,7 @@ export default function OrbitLab() {
       on: whirl,
       body: (
         <>
-          <span className="text-[#ec5c52]">On the separatrix</span>: p = 6 + 2e = {sep.toFixed(2)}. Released at r_p, the particle balances on the unstable
+          <span className="text-red">On the separatrix</span>: p = 6 + 2e = {sep.toFixed(2)}. Released at r_p, the particle balances on the unstable
           circular orbit and whirls there; the slightest nudge inward and it falls through the horizon.
         </>
       ),
@@ -245,12 +238,12 @@ export default function OrbitLab() {
             {/* everything left of the separatrix plunges */}
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1/2 h-[3px] -translate-y-1/2 bg-[#ec5c52]/35"
+              className="pointer-events-none absolute top-1/2 h-[3px] -translate-y-1/2 bg-red/35"
               style={{ left: 5, width: `calc(${sepFrac} * (100% - 11px))` }}
             />
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1/2 h-[9px] w-px -translate-y-1/2 bg-[#ec5c52]/70"
+              className="pointer-events-none absolute top-1/2 h-[9px] w-px -translate-y-1/2 bg-red/70"
               style={{ left: `calc(5px + ${sepFrac} * (100% - 11px))` }}
             />
             <input

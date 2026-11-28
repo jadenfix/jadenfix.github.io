@@ -27,17 +27,30 @@ const SCENES = {
   confluence: 'Mountain streams joining one after another into a single river.',
   writing: 'A low writing desk by a window: inkstone, brushes, blank paper, a cup of tea.',
   teahouse: 'A small mountain teahouse with its door standing open and a kettle steaming.',
+  pass: 'A snowed-in road over a mountain pass, the pines on either side fading into a whiteout.',
+  spring: 'Steam rising off a hot spring pool among boulders, the sun low behind it.',
+  bivy: 'A sleeping bag laid out on a rocky ledge below a rounded snow summit.',
+  gully: 'A long, steep snow gully high on a volcano, the valley far below.',
 } as const;
 export type Scene = keyof typeof SCENES;
 
 /** how much of the night painting shows at position p (0 noon … 1 midnight) */
 const nightAt = (p: number) => ramp(0.36, 0.62, p);
 
-/**
- * One scene, lit for the hour. `className` sets its box (an aspect ratio,
- * usually); the painting is 2:1 and is cropped to fit, centred.
- */
-export default function Sheet({ scene, className = 'aspect-[2/1] sm:aspect-[5/2]' }: { scene: Scene; className?: string }) {
+/** the boxes a painting is hung in; every painting is 2:1 and is cropped to fit, centred */
+const SHAPES = {
+  /** across the top of a page or under a section head */
+  band: 'aspect-[2/1] sm:aspect-[5/2]',
+  /** beside the thing it stands for */
+  plate: 'aspect-[2/1] lg:aspect-[3/2]',
+  /** the whole sheet */
+  sheet: 'aspect-[2/1]',
+  /** one of a row */
+  card: 'aspect-[3/2]',
+} as const;
+
+/** One scene, lit for the hour. `shape` is its box; `className` is for placing it. */
+export default function Sheet({ scene, shape = 'band', className = '' }: { scene: Scene; shape?: keyof typeof SHAPES; className?: string }) {
   const p = useTime();
   const night = nightAt(p);
   const ref = useRef<HTMLDivElement>(null);
@@ -47,7 +60,7 @@ export default function Sheet({ scene, className = 'aspect-[2/1] sm:aspect-[5/2]
   if ((night < 1 && !seen.day) || (night > 0 && !seen.night)) setSeen({ day: seen.day || night < 1, night: seen.night || night > 0 });
   const img = 'absolute inset-0 h-full w-full object-cover';
   return (
-    <div ref={ref} role="img" aria-label={`${SCENES[scene]} Ink and watercolour.`} className={`reveal relative overflow-hidden ${className}`} style={edgeMask}>
+    <div ref={ref} role="img" aria-label={`${SCENES[scene]} Ink and watercolour.`} className={`reveal relative overflow-hidden ${SHAPES[shape]} ${className}`} style={edgeMask}>
       {seen.day && <img src={`/media/art/${scene}-day.webp`} alt="" loading="lazy" decoding="async" className={img} />}
       {seen.night && <img src={`/media/art/${scene}-night.webp`} alt="" loading="lazy" decoding="async" className={img} style={{ opacity: seen.day ? night : 1 }} />}
     </div>

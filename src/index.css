@@ -50,12 +50,12 @@
   :focus-visible { outline: 1px solid rgb(var(--c-phos) / 0.85); outline-offset: 3px; }
 }
 
-/* Instrument screens. The demos draw with a dark palette of their own, so
-   whatever the time of day each one sits on a patch of midnight: the
-   variables are pinned back to the night stop inside it (keep in sync with
-   'midnight' in src/palette.ts, which is also what the demos' canvases paint
-   with). At midnight the frame all but disappears; by day it is an indigo
-   panel set into the paper, with a hairline and a soft shadow. */
+/* Instrument screens. The demos draw with one dark palette (src/demos/ink.ts),
+   so whatever the time of day each one sits on a patch of the painting's
+   night sky: the variables are pinned back to the midnight stop inside it
+   (scripts/uniform.mjs checks these against src/palette.ts). At midnight the
+   frame all but disappears; by day it is an indigo panel set into the paper,
+   with a hairline and a soft shadow. */
 .screen-vars, .screen {
   --c-void: 10 17 36;
   --c-panel: 16 24 46;
@@ -69,6 +69,15 @@
   --c-sel-ink: 10 17 36;
   --ink: 0;
   color-scheme: dark;
+}
+/* The demos' extra steps (src/demos/ink.ts): the same at every hour, since they
+   are only ever drawn on a screen. */
+:root {
+  --c-well: 22 30 52;
+  --c-rule: 47 58 92;
+  --c-mute: 88 96 128;
+  --c-red: 236 92 82;
+  --c-green: 143 181 154;
 }
 .screen {
   --screen-pad: 10px;
@@ -84,10 +93,26 @@
     0 6px 16px -10px rgb(var(--c-shadow) / calc(var(--screen-shadow-a) * 0.6));
 }
 @media (min-width: 640px) { .screen { --screen-pad: 18px; } }
+
+/* Every slider on the site: a hairline track and a small square thumb, which
+   fills while it has the keyboard. */
+input.range { -webkit-appearance: none; appearance: none; height: 20px; background: transparent; cursor: pointer; }
+input.range:focus { outline: none; }
+input.range::-webkit-slider-runnable-track { height: 1px; background: rgb(var(--c-rule)); }
+input.range::-moz-range-track { height: 1px; background: rgb(var(--c-rule)); }
+input.range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; margin-top: -5px; height: 11px; width: 11px;
+  border: 1px solid rgb(var(--c-phos)); border-radius: 0; background: rgb(var(--c-void));
+}
+input.range::-moz-range-thumb { height: 9px; width: 9px; border: 1px solid rgb(var(--c-phos)); border-radius: 0; background: rgb(var(--c-void)); }
+input.range:focus-visible::-webkit-slider-thumb { background: rgb(var(--c-phos)); }
+input.range:focus-visible::-moz-range-thumb { background: rgb(var(--c-phos)); }
 /* already framed (the rusty player): a frame without the inset */
 .screen.screen-flush { margin-inline: 0; padding: 0; }
 
 @layer components {
+  /* the demos' text buttons, written [ like this ] */
+  .toggle { @apply whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos; }
   .page { @apply mx-auto w-full max-w-page px-4 sm:px-8; }
   .label { @apply font-mono text-[11px] lowercase tracking-[0.14em] text-dim; }
   .display { @apply font-serif font-normal tracking-[-0.005em] text-bone; }
@@ -143,18 +168,7 @@
 .row[data-hot='1'] .row-tick { transform: scaleY(1); }
 .row[data-hot='1'] .row-name { transform: translate3d(4px, 0, 0); }
 
-/* memories: a print coming up in the developer tray. Opacity and transform only:
-   the colour print fades in over a grey, underexposed copy of itself under a safelight. */
-.develop { --dev-at: calc(var(--reveal-delay, 0s) + 0.35s); }
-.develop .dev-grey { filter: grayscale(1) contrast(0.9) brightness(0.5); }
-.develop .dev-color { filter: grayscale(0.15) brightness(0.95); opacity: 0; transition: opacity var(--dur-develop) var(--ease-out) calc(var(--dev-at) + 0.5s); }
-.develop .dev-frame { transform: scale(1.05); transition: transform 3.6s var(--ease-out) var(--dev-at); }
-.develop .dev-safe { opacity: 0; }
-.develop[data-in] .dev-color { opacity: 1; }
-.develop[data-in] .dev-frame { transform: none; }
-.develop[data-in] .dev-safe { animation: safelight 3s var(--ease-out) var(--dev-at) both; }
 @keyframes tick-in { from { opacity: 0; } }
-@keyframes safelight { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
 
 /* paper grain; felt more than seen */
 .grain::before {
@@ -197,8 +211,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal, .develop .dev-color, .develop .dev-frame { opacity: 1; transform: none; }
-  .develop .dev-safe { opacity: 0; }
+  .reveal { opacity: 1; transform: none; }
   .rule::after { display: none; }
   .lantern-glow { opacity: 0.8; }
 }

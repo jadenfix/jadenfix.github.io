@@ -1,6 +1,7 @@
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import { useEffect } from 'react';
 import { CELL_STYLE, type CellState, type Tally } from './data';
+import { INK } from '../ink';
 
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
@@ -23,11 +24,11 @@ export function WilsonBar({ tally, reduce, delay }: { tally: Tally; reduce: bool
   const t = { duration: reduce ? 0 : 0.7, delay: reduce ? 0 : delay, ease: EASE };
   return (
     <svg width={W} height={9} viewBox={`0 0 ${W} 9`} aria-hidden className="block shrink-0 overflow-visible">
-      <line x1={0.5} x2={W - 0.5} y1={4.5} y2={4.5} stroke="#222c48" />
-      <line x1={0.5} x2={0.5} y1={2} y2={7} stroke="#2f3a5c" />
-      <line x1={W - 0.5} x2={W - 0.5} y1={2} y2={7} stroke="#2f3a5c" />
-      <motion.line initial={false} animate={{ x1: x(lo), x2: x(hi) }} transition={t} y1={4.5} y2={4.5} stroke="#9c9eac" />
-      <motion.rect initial={false} animate={{ x: x(count / n) - 2 }} transition={t} y={2.5} width={4} height={4} fill="#e4ddce" />
+      <line x1={0.5} x2={W - 0.5} y1={4.5} y2={4.5} stroke={INK.line} />
+      <line x1={0.5} x2={0.5} y1={2} y2={7} stroke={INK.rule} />
+      <line x1={W - 0.5} x2={W - 0.5} y1={2} y2={7} stroke={INK.rule} />
+      <motion.line initial={false} animate={{ x1: x(lo), x2: x(hi) }} transition={t} y1={4.5} y2={4.5} stroke={INK.dim} />
+      <motion.rect initial={false} animate={{ x: x(count / n) - 2 }} transition={t} y={2.5} width={4} height={4} fill={INK.bone} />
     </svg>
   );
 }
