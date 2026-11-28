@@ -28,20 +28,30 @@ export default function EvidencePanel({ beacon, verified, playing, visible, redu
   });
   const [, setFrame] = useState(0);
 
+  // with reduced motion a run is shown finished, unless the visitor has asked to watch it play
   const fresh = useCallback(
     (m: Mode) => {
       offset.current = (offset.current + MODES[m].horizon) % beacon.bits.length;
       const r = newRun(m, offset.current);
-      if (reduce) advance(r, beacon, MODES[m].horizon);
+      if (reduce && !playing) advance(r, beacon, MODES[m].horizon);
       return r;
     },
-    [beacon, reduce],
+    [beacon, reduce, playing],
   );
 
   useEffect(() => {
     api.current = {
       step: () => {
-        advance(run, beacon, Math.max(1, Math.round(MODES[run.mode].horizon / 40)));
+        const h = MODES[run.mode].horizon;
+        // stepping a finished run starts the next one
+        if (run.n >= h) {
+          offset.current = (offset.current + h) % beacon.bits.length;
+          const r = newRun(run.mode, offset.current);
+          advance(r, beacon, Math.max(1, Math.round(h / 40)));
+          setRun(r);
+          return;
+        }
+        advance(run, beacon, Math.max(1, Math.round(h / 40)));
         setFrame((f) => f + 1);
       },
       reset: () => setRun(fresh(run.mode)),
@@ -59,6 +69,10 @@ export default function EvidencePanel({ beacon, verified, playing, visible, redu
     let doneAt: number | null = null;
     let lastPaint = 0;
     const h = MODES[run.mode].horizon;
+    if (reduce && run.n >= h) {
+      setRun(fresh(run.mode));
+      return;
+    }
     const tick = (now: number) => {
       const dt = Math.min(1000, now - last);
       last = now;
@@ -82,7 +96,7 @@ export default function EvidencePanel({ beacon, verified, playing, visible, redu
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, visible, run, beacon, fresh]);
+  }, [playing, visible, run, beacon, fresh, reduce]);
 
   const choose = (m: Mode) => {
     setMode(m);
@@ -147,7 +161,7 @@ export default function EvidencePanel({ beacon, verified, playing, visible, redu
 
       <Readouts items={readouts} />
 
-      <p tabIndex={0} aria-label="What this panel computes" style={{ scrollbarWidth: 'thin', scrollbarColor: `${C.line} transparent` }} className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1 text-[11px] leading-[1.75] text-faint focus-visible:outline focus-visible:outline-1 focus-visible:outline-phos">
+      <p className="mt-3 text-[11px] leading-[1.75] text-faint">
         Two sources stream bits to an observer who computes the Bayes factor of a restricted simulation hypothesis (IID bits with an unknown bias, Beta(1/2, 1/2)
         prior, the Krichevsky-Trofimov marginal) against fair bits. The ice trace runs on real bits: the localRandomValue of NIST Randomness Beacon 2.0 chain 2,
         pulses {beacon.firstPulse} to {beacon.firstPulse + beacon.pulses - 1} ({beacon.firstTime.slice(0, 16).replace('T', ' ')} to{' '}
@@ -233,7 +247,7 @@ function EvidenceChart({ run }: { run: Run }) {
         <path d={path(run.sim)} fill="none" stroke={C.phos} strokeWidth={1.25} strokeLinejoin="round" />
         {run.crossed && <circle cx={X(run.crossed)} cy={Y(run.sim[run.crossed - 1])} r={3} fill="none" stroke={C.phos} />}
         <text x={left + 6} y={top + 10} fontSize={9} fill={C.dim} className="lowercase tracking-[0.12em]">
-          log bayes factor, simulation : base (nats)
+          log bayes factor, unknown bias vs fair bits (nats)
         </text>
         <g fontSize={9} className="lowercase">
           {(

@@ -50,7 +50,7 @@ export default function SimulationDemo() {
   return (
     <div
       ref={wrapRef}
-      className="flex h-[600px] flex-col font-mono text-bone"
+      className="flex min-h-[600px] flex-col font-mono text-bone"
       style={{ opacity: seen ? 1 : 0, transition: reduce ? undefined : 'opacity 1s ease' }}
     >
       <div className="flex h-7 items-center justify-between gap-3 text-[12px]">

@@ -17,7 +17,7 @@ const PRESETS: { key: string; label: string; from: string; to: string }[] = [
 
 const NOTES: Record<Mode, string> = {
   filtered:
-    'Filtered: uses returns up to each month only, so it is what could have been known then. Only this one can feed a forecast.',
+    'Filtered: uses returns up to each month only, with the model fitted once on 1960 to 2026. Only this kind of estimate can feed a forecast; the forecast series below it is refit every month.',
   smoothed:
     'Smoothed: also uses every later return. Cleaner in hindsight, but it sees the future, so it can never be used to forecast.',
 };
@@ -55,6 +55,11 @@ export default function RegimeExplorer() {
         : [],
     [data],
   );
+  // a jump shows a different stretch: drop the month that was under the pointer
+  const pickWin = (w: [number, number] | null) => {
+    setHover(null);
+    setWin(w);
+  };
   const activePreset = win ? presets.find((p) => p.win[0] === win[0] && p.win[1] === win[1])?.key ?? 'brush' : 'all';
 
   return (
@@ -92,9 +97,9 @@ export default function RegimeExplorer() {
         </div>
         <div role="group" aria-label="Jump to period" className="flex flex-wrap items-center gap-x-1 gap-y-1">
           <span className="label mr-1">jump</span>
-          <PresetButton active={activePreset === 'all'} disabled={!data} onClick={() => setWin(null)} label="all" />
+          <PresetButton active={activePreset === 'all'} disabled={!data} onClick={() => pickWin(null)} label="all" />
           {presets.map((p) => (
-            <PresetButton key={p.key} active={activePreset === p.key} disabled={!data} onClick={() => setWin(p.win)} label={p.label} />
+            <PresetButton key={p.key} active={activePreset === p.key} disabled={!data} onClick={() => pickWin(p.win)} label={p.label} />
           ))}
         </div>
       </div>
@@ -102,7 +107,7 @@ export default function RegimeExplorer() {
         {NOTES[mode]}
       </p>
 
-      <Readout data={data} hover={hover} mode={mode} />
+      <Readout data={data} hover={hover} mode={mode} last={win ? Math.floor(win[1]) : null} />
 
       {/* chart: fixed height so nothing shifts when data arrives */}
       <div ref={boxRef} className="relative mt-3 h-[320px] w-full sm:h-[400px]">
@@ -159,8 +164,9 @@ function PresetButton({ active, disabled, onClick, label }: { active: boolean; d
   );
 }
 
-function Readout({ data, hover, mode }: { data: Prepared | null; hover: number | null; mode: Mode }) {
-  const i = data ? hover ?? data.n - 1 : null;
+/** the month under the pointer, or else the last month on screen */
+function Readout({ data, hover, mode, last }: { data: Prepared | null; hover: number | null; mode: Mode; last: number | null }) {
+  const i = data ? hover ?? Math.max(0, Math.min(data.n - 1, last ?? data.n - 1)) : null;
   const live = hover != null;
 
   let month = ' ';

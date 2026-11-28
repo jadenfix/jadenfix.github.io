@@ -11,7 +11,7 @@ const COLOR: Record<Who, string> = { agent: PHOS, base: ICE };
 export function QuoteChart({ history, decimals }: { history: Point[]; decimals: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [w, height] = useSize(box);
-  const padR = 8;
+  const padR = 56; // a gutter for the price labels
   const plotW = Math.max(10, w - padR);
   let lo = Infinity;
   let hi = -Infinity;
@@ -29,7 +29,8 @@ export function QuoteChart({ history, decimals }: { history: Point[]; decimals: 
   const pad = Math.max((hi - lo) * 0.08, Math.abs(hi) * 2e-5);
   lo -= pad;
   hi += pad;
-  const x = (i: number) => (i + WINDOW - history.length) * (plotW / (WINDOW - 1));
+  // the trace grows from the left until the window is full, then scrolls
+  const x = (i: number) => i * (plotW / (WINDOW - 1));
   const y = (v: number) => 6 + (1 - (v - lo) / (hi - lo)) * (height - 12);
   const step = (who: Who, key: 'bid' | 'ask') => {
     let d = '';
@@ -53,7 +54,7 @@ export function QuoteChart({ history, decimals }: { history: Point[]; decimals: 
         {ticks.map((g) => (
           <g key={g}>
             <line x1={0} x2={plotW} y1={y(g)} y2={y(g)} stroke={LINE} strokeDasharray="1 3" />
-            <text x={plotW - 2} y={y(g) - 3} textAnchor="end" fontSize={9} fill={FAINT} className="tabular-nums">
+            <text x={w - 2} y={y(g) + 3} textAnchor="end" fontSize={9} fill={FAINT} className="tabular-nums">
               {g.toFixed(decimals)}
             </text>
           </g>
@@ -94,7 +95,7 @@ export function Trace({ history, field, label, fmt }: { history: Point[]; field:
     hi = Math.max(hi, c + minSpan / 2);
   }
   const top = 16;
-  const x = (i: number) => (i + WINDOW - history.length) * (w / (WINDOW - 1));
+  const x = (i: number) => i * (w / (WINDOW - 1));
   const y = (v: number) => top + (1 - (v - lo) / (hi - lo)) * (height - top - 4);
   const path = (who: Who) => history.map((h, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(h[who][field]).toFixed(1)}`).join(' ');
   const last = history[history.length - 1];

@@ -11,7 +11,7 @@ export interface Readout {
 
 export function Readouts({ items }: { items: Readout[] }) {
   return (
-    <dl className="grid h-[64px] grid-cols-4 border-x border-b border-line">
+    <dl className="grid h-[64px] grid-cols-4 border-x border-b border-line sm:h-[72px]">
       {items.map((r, i) => (
         <div key={r.k} className={`min-w-0 px-2 py-2 sm:px-3 ${i ? 'border-l border-line' : ''}`}>
           <dt className="truncate text-[9px] lowercase tracking-[0.12em] text-dim sm:text-[10px]">

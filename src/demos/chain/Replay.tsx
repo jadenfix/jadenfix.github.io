@@ -54,6 +54,18 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
   const slotT = (slot: number) => slotZero + slot * session.slotMs;
 
   const byHash = useMemo(() => new Map(session.blocks.map((b) => [b.hash, b])), [session]);
+  // Rival proposals for one slot that end in the same lane would be drawn on top of each other:
+  // each gets its place among them (k of n) and they split the block's footprint side by side.
+  const siblings = useMemo(() => {
+    const groups = new Map<string, Block[]>();
+    for (const b of session.blocks) {
+      const key = `${b.slot}:${b.prunedAt != null ? 'fork' : 'main'}`;
+      groups.set(key, [...(groups.get(key) ?? []), b]);
+    }
+    const out = new Map<string, { k: number; n: number; group: Block[] }>();
+    for (const group of groups.values()) group.forEach((b, k) => out.set(b.hash, { k, n: group.length, group }));
+    return out;
+  }, [session]);
 
   // calm real-time playback, paused offscreen
   useEffect(() => {
@@ -85,6 +97,12 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
 
   const shown = session.blocks.filter((b) => b.seen != null && (b.seen as number) <= t && slotT(b.slot) > left - 1000);
   const forkLane = (b: Block) => b.prunedAt != null;
+  /** a block's centre and width, given the rivals it shares a slot and lane with */
+  const place = (b: Block) => {
+    const { k, n } = siblings.get(b.hash) ?? { k: 0, n: 1 };
+    const each = bw / n;
+    return { cx: x(slotT(b.slot)) - bw / 2 + (k + 0.5) * each, bw: n > 1 ? each - 1 : bw };
+  };
 
   const finalizedUpTo = session.blocks.filter((b) => b.finalAt != null && b.finalAt <= t);
   const lastFinal = finalizedUpTo.reduce<Block | null>((best, b) => (!best || b.slot > best.slot ? b : best), null);
@@ -208,8 +226,10 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
             if (!p || p.seen == null || (p.seen as number) > t) return null;
             const y1 = forkLane(b) ? FORK_Y : MAIN_Y;
             const y0 = forkLane(p) ? FORK_Y : MAIN_Y;
-            const x1 = x(slotT(b.slot)) - bw / 2;
-            const x0 = x(slotT(p.slot)) + bw / 2;
+            const to = place(b);
+            const from = place(p);
+            const x1 = to.cx - to.bw / 2;
+            const x0 = from.cx + from.bw / 2;
             const dead = b.prunedAt != null && b.prunedAt <= t;
             return (
               <path
@@ -224,7 +244,12 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
           })}
           {/* blocks */}
           {shown.map((b) => {
-            const cx = x(slotT(b.slot));
+            const { cx, bw } = place(b);
+            const sib = siblings.get(b.hash);
+            // one label under the group: every proposer shown so far for this slot and lane
+            const mid = x(slotT(b.slot));
+            const names = sib && sib.n > 1 ? sib.group.filter((g) => g.seen != null && (g.seen as number) <= t).map((g) => g.proposer) : [b.proposer];
+            const lead = sib && sib.n > 1 ? sib.group.find((g) => g.seen != null && (g.seen as number) <= t) === b : true;
             const y = forkLane(b) ? FORK_Y : MAIN_Y;
             const certified = b.qcAt != null && b.qcAt <= t;
             const final = b.finalAt != null && b.finalAt <= t;
@@ -240,14 +265,16 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
                 {[0, 1, 2, 3].map((i) => (
                   <rect key={i} x={cx - bw / 2 + (i * bw) / 4 + 1} y={y + 36} width={Math.max(1, bw / 4 - 2)} height={2} fill={i < votes ? PHOS : LINE} />
                 ))}
-                {w >= 420 || b.slot % 2 === 0 ? (
-                  <text x={cx} y={y - 4} textAnchor="middle" fontSize={9} fill={FAINT} fontFamily="IBM Plex Mono, monospace">
+                {lead && (w >= 420 || b.slot % 2 === 0) ? (
+                  <text x={mid} y={y - 4} textAnchor="middle" fontSize={9} fill={FAINT} fontFamily="IBM Plex Mono, monospace">
                     {b.slot}
                   </text>
                 ) : null}
-                <text x={cx} y={y + 50} textAnchor="middle" fontSize={8.5} fill={final ? DIM : FAINT} fontFamily="IBM Plex Mono, monospace">
-                  v{b.proposer}
-                </text>
+                {lead && (
+                  <text x={mid} y={y + 50} textAnchor="middle" fontSize={8.5} fill={final ? DIM : FAINT} fontFamily="IBM Plex Mono, monospace">
+                    v{names.join('·')}
+                  </text>
+                )}
               </g>
             );
           })}
@@ -353,19 +380,23 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
           })}
           <line x1={((t - lo) / (hi - lo)) * w} x2={((t - lo) / (hi - lo)) * w} y1={0} y2={TRACK_H} stroke={PHOS} strokeWidth={1} />
         </svg>
-        <label className="mt-1 flex items-center gap-3">
-          <span className="label shrink-0">recording time</span>
-          <input
-            type="range"
-            min={lo}
-            max={hi}
-            step={100}
-            value={Math.round(t)}
-            onChange={(e) => seek(Number(e.target.value))}
-            className="range min-w-0 flex-1"
-            aria-valuetext={fmtS(t)}
-          />
-        </label>
+        {/* the scrubber: the same width as the track above, so its thumb sits under the playhead */}
+        <input
+          type="range"
+          min={lo}
+          max={hi}
+          step={100}
+          value={Math.round(t)}
+          onChange={(e) => seek(Number(e.target.value))}
+          className="range -mt-1 block"
+          style={{ width: w }}
+          aria-label="recording time"
+          aria-valuetext={fmtS(t)}
+        />
+        <div className="flex justify-between text-[10px] tabular-nums text-faint" style={{ width: w }}>
+          <span>recording time {fmtS(t)}</span>
+          <span>{fmtS(hi)}</span>
+        </div>
       </div>
     </div>
   );

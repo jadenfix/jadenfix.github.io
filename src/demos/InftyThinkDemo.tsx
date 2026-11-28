@@ -53,6 +53,7 @@ export default function InftyThinkDemo() {
   const [userPlaying, setUserPlaying] = useState<boolean | null>(null);
   const playing = userPlaying ?? !reduce;
   const [run, setRun] = useState(0); // bumps to restart
+  const [openSum, setOpenSum] = useState<number | null>(null); // the carried summary opened to read in full
   const [g, setG] = useState(0);
   const gRef = useRef(0); // the clock's own copy, so a resume continues where it paused
 
@@ -236,9 +237,14 @@ export default function InftyThinkDemo() {
             <div className={PANE} aria-hidden>
               <div className="shrink-0">
                 {carried.map((s) => (
-                  <div key={s.t} className="flex gap-2 text-phos">
+                  <div
+                    key={s.t}
+                    className="flex cursor-pointer gap-2 text-phos"
+                    title={openSum === s.t ? undefined : 'click to read the whole summary'}
+                    onClick={() => setOpenSum((o) => (o === s.t ? null : s.t))}
+                  >
                     <span className="shrink-0 text-phos/60">s{s.t}</span>
-                    <span className="min-w-0 truncate">{s.tok.join('').trim()}</span>
+                    <span className={`min-w-0 flex-1 ${openSum === s.t ? 'whitespace-pre-wrap break-words' : 'truncate'}`}>{s.tok.join('').trim()}</span>
                     <span className="shrink-0 tabular-nums text-phos/60">{s.tok.length}</span>
                   </div>
                 ))}

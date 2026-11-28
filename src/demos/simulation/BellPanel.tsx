@@ -132,7 +132,7 @@ export default function BellPanel({ delft, playing, visible, reduce, api }: Prop
         ]}
       />
 
-      <p tabIndex={0} aria-label="What this panel computes" style={{ scrollbarWidth: 'thin', scrollbarColor: `${C.line} transparent` }} className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1 text-[11px] leading-[1.75] text-faint focus-visible:outline focus-visible:outline-1 focus-visible:outline-phos">
+      <p className="mt-3 text-[11px] leading-[1.75] text-faint">
         The ice trace replays, in recorded order, the {total} valid trials of the Delft 2015 loophole-free Bell test (Hensen et al., Nature 526, 682, 2015; data
         doi:10.4121/uuid:6e19e9b2-4a2d-40b5-8dd3-a660bf3c0a31, 4TU.ResearchData, used non-commercially with attribution), selected from the {delft.rawRows} released
         heralding attempts by the authors&apos; published filter. Each trial is a pair of random settings a, b and outcomes x, y. S = E00 + E01 + E10 - E11 with the
