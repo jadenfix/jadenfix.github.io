@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { INK, ink } from '../ink';
 
 /** Shape of public/data/fsbench.json, exported from FullStack-Bench's reporting-v1 ledger. */
 
@@ -87,9 +88,9 @@ export function humanCheck(name: string): string {
 }
 
 export const CELL_STYLE: Record<CellState, CSSProperties> = {
-  pass: { backgroundColor: 'rgba(143,181,154,0.72)', borderColor: 'rgba(143,181,154,0.9)', boxShadow: '0 0 0 rgba(236,92,82,0)' },
-  looked: { backgroundColor: 'rgba(236,92,82,0.74)', borderColor: 'rgba(236,92,82,0.9)', boxShadow: '0 0 9px rgba(236,92,82,0.2)' },
-  fail: { backgroundColor: '#151513', borderColor: '#2a3454', boxShadow: '0 0 0 rgba(236,92,82,0)' },
-  invalid: { backgroundColor: 'rgba(10,17,36,0)', borderColor: '#586080', borderStyle: 'dashed', boxShadow: '0 0 0 rgba(236,92,82,0)' },
-  empty: { backgroundColor: '#10182e', borderColor: '#1d1c1a', boxShadow: '0 0 0 rgba(236,92,82,0)' },
+  pass: { backgroundColor: ink('green', 0.72), borderColor: ink('green', 0.9), boxShadow: `0 0 0 ${ink('red', 0)}` },
+  looked: { backgroundColor: ink('red', 0.74), borderColor: ink('red', 0.9), boxShadow: `0 0 9px ${ink('red', 0.2)}` },
+  fail: { backgroundColor: INK.well, borderColor: INK.rule, boxShadow: `0 0 0 ${ink('red', 0)}` },
+  invalid: { backgroundColor: ink('void', 0), borderColor: INK.mute, borderStyle: 'dashed', boxShadow: `0 0 0 ${ink('red', 0)}` },
+  empty: { backgroundColor: INK.panel, borderColor: INK.line, boxShadow: `0 0 0 ${ink('red', 0)}` },
 };

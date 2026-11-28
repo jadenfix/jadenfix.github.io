@@ -1,3 +1,4 @@
+import { INK } from '../ink';
 // Real traces, generated offline with the InftyThink repo's own code and replayed here.
 //  - run_iterative_reasoning (src/inference/iterative_reasoner.py), summary_only: for t in 1..T a
 //    segment of at most K tokens, then a summary of at most S; then a final answer of at most 128
@@ -10,11 +11,11 @@
 export type Kind = 'question' | 'segment' | 'summary' | 'final' | 'cot';
 
 export const FILL: Record<Kind, string> = {
-  question: '#bfd0ea',
-  segment: '#9c9eac',
-  cot: '#9c9eac',
-  summary: '#f0b46e',
-  final: '#e4ddce',
+  question: INK.ice,
+  segment: INK.dim,
+  cot: INK.dim,
+  summary: INK.phos,
+  final: INK.bone,
 };
 
 export interface Step {

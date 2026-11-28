@@ -5,12 +5,12 @@ import { DUR, EASE } from './motion';
 // Real sessions recorded by rusty's own `cargo xtask record`, idle pauses
 // trimmed. Notes paraphrase what each recording shows.
 const sessions = [
-  { key: 'fix', cmd: 'fix the discount bug', src: '/media/rusty-hero.gif', note: 'Finds two real bugs in a discount module, fixes both, and proves it by running the tests.' },
-  { key: 'goal', cmd: '/goal', src: '/media/rusty-goal.gif', note: 'Plans, writes a CLI and its tests, runs them, checks edge cases by hand. It can only finish by handing over evidence.' },
-  { key: 'swarm', cmd: '/agents auto', src: '/media/rusty-swarm.gif', note: 'Four read-only workers audit four modules in parallel and merge a ranked bug list. The two real bugs come out on top.' },
-  { key: 'compact', cmd: '/compact', src: '/media/rusty-compact.gif', note: '12.6k tokens of context become 864, and the follow-up is answered without re-reading a file.' },
-  { key: 'models', cmd: '/model', src: '/media/rusty-models.gif', note: 'One model fixes the bug, a bigger one reviews the fix mid-session with the whole conversation in view.' },
-  { key: 'focus', cmd: '/view adhd', src: '/media/rusty-focus.gif', note: 'A three-bullet answer, a saved lesson, the permission classifier at work, and where every token went.' },
+  { key: 'fix', cmd: 'fix the discount bug', src: '/media/rusty-hero.webp', note: 'Finds two real bugs in a discount module, fixes both, and proves it by running the tests.' },
+  { key: 'goal', cmd: '/goal', src: '/media/rusty-goal.webp', note: 'Plans, writes a CLI and its tests, runs them, checks edge cases by hand. It can only finish by handing over evidence.' },
+  { key: 'swarm', cmd: '/agents auto', src: '/media/rusty-swarm.webp', note: 'Four read-only workers audit four modules in parallel and merge a ranked bug list. The two real bugs come out on top.' },
+  { key: 'compact', cmd: '/compact', src: '/media/rusty-compact.webp', note: '12.6k tokens of context become 864, and the follow-up is answered without re-reading a file.' },
+  { key: 'models', cmd: '/model', src: '/media/rusty-models.webp', note: 'One model fixes the bug, a bigger one reviews the fix mid-session with the whole conversation in view.' },
+  { key: 'focus', cmd: '/view adhd', src: '/media/rusty-focus.webp', note: 'A three-bullet answer, a saved lesson, the permission classifier at work, and where every token went.' },
 ];
 
 export default function RustyPlayer({ auto = false }: { auto?: boolean }) {

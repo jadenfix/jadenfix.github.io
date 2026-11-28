@@ -6,7 +6,7 @@ import { useOnScreen, useReducedMotion } from './orbit/hooks';
 
 const STEP_MS = 250; // one market second per frame: 4x real time
 
-const BTN = 'whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+const BTN = 'toggle';
 
 const signed = (v: number, d = 2) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
 const ci = (c: [number, number], d = 2) => `[${signed(c[0], d)}, ${signed(c[1], d)}]`;

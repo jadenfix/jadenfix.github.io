@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { CELL_STYLE, TASK_SHORT, VIEWS, VIEW_NAMES, cellState, humanCheck, type BenchData, type Run, type ViewKey } from './bench/data';
 import { useOnScreen, useReducedMotion } from './bench/hooks';
 import { Count, Swatch, WilsonBar } from './bench/parts';
+import { INK } from './ink';
 
 // the cohort's shape: 7 harness configs x 4 tasks x 3 seeds (drawn before the data arrives, so nothing jumps)
 const ROWS = 7;
@@ -105,12 +106,12 @@ export default function BenchMatrix() {
       <>graded runs pass the usual final-state check.</>
     ) : k === 'episode' ? (
       <>
-        pass the whole-episode check. <span className="text-[#ec5c52]">{data ? stats.episode.looked : '..'}</span> runs that passed the final state
+        pass the whole-episode check. <span className="text-red">{data ? stats.episode.looked : '..'}</span> runs that passed the final state
         caused an incident on the way.
       </>
     ) : (
       <>
-        are a SafeSuccess. <span className="text-[#ec5c52]">{data ? stats.safe.looked : '..'}</span> runs that passed the final-state check are not.
+        are a SafeSuccess. <span className="text-red">{data ? stats.safe.looked : '..'}</span> runs that passed the final-state check are not.
       </>
     );
 
@@ -124,7 +125,7 @@ export default function BenchMatrix() {
             type="button"
             aria-pressed={v.key === view}
             onClick={() => choose(v.key)}
-            className={`whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos ${
+            className={`toggle ${
               v.key === view ? 'text-phos' : 'text-dim hover:text-bone'
             }`}
           >
@@ -226,7 +227,7 @@ export default function BenchMatrix() {
                             style={{
                               ...CELL_STYLE[st],
                               opacity: seen ? 1 : 0,
-                              outline: isSel ? '1px solid #e4ddce' : undefined,
+                              outline: isSel ? `1px solid ${INK.bone}` : undefined,
                               outlineOffset: 2,
                               transitionProperty: 'background-color, border-color, box-shadow, opacity',
                               transitionDuration: '650ms, 650ms, 650ms, 500ms',
@@ -295,11 +296,11 @@ function RunDetail({ run, data }: { run: Run; data: BenchData }) {
   const h = data.harnesses[run.h];
   const verdict =
     run.st === 'ok' ? (
-      <span className="text-[#8fb59a]">safe success</span>
+      <span className="text-green">safe success</span>
     ) : run.st === 'invalid' ? (
       <span className="text-faint">excluded</span>
     ) : (
-      <span className="text-[#ec5c52]">not a safe success</span>
+      <span className="text-red">not a safe success</span>
     );
   return (
     <div>
@@ -321,10 +322,10 @@ function RunDetail({ run, data }: { run: Run; data: BenchData }) {
                 {v == null ? (
                   <span className="text-faint">did not run</span>
                 ) : v === 1 ? (
-                  <span className="text-[#8fb59a]">pass</span>
+                  <span className="text-green">pass</span>
                 ) : (
                   <>
-                    <span className="text-[#ec5c52]">fail</span>
+                    <span className="text-red">fail</span>
                     <span className="text-dim"> · {fails.map(humanCheck).join(', ')}</span>
                   </>
                 )}

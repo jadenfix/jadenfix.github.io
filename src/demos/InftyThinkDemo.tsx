@@ -6,7 +6,7 @@ import { useOnScreen, useReducedMotion } from './orbit/hooks';
 const TOK_PER_S = 46; // replay speed, both lanes on one clock of generated tokens
 const HOLD_MS = 4200;
 
-const BTN = 'whitespace-nowrap py-0.5 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+const BTN = 'toggle py-0.5';
 
 function Lane({ title, tag, children }: { title: string; tag: string; children: ReactNode }) {
   return (
@@ -33,7 +33,7 @@ function Verdict({ answer, gold, correct }: { answer: string; gold: string; corr
   return (
     <span>
       extracted <span className="text-bone">{answer || 'nothing'}</span> · gold {gold} ·{' '}
-      <span className={correct ? 'text-[#8fb59a]' : 'text-[#ec5c52]'}>{correct ? 'correct' : 'wrong'}</span>
+      <span className={correct ? 'text-green' : 'text-red'}>{correct ? 'correct' : 'wrong'}</span>
     </span>
   );
 }
@@ -207,7 +207,7 @@ export default function InftyThinkDemo() {
     <div ref={wrapRef} className="font-mono text-bone" style={{ opacity: seen ? 1 : 0, transition: reduce ? undefined : 'opacity 1s ease' }}>
       {header}
       <p className="mt-2 line-clamp-2 text-[11px] leading-[1.55] text-dim" title={p.q}>
-        <span className="text-[#bfd0ea]">q</span> {p.q}
+        <span className="text-ice">q</span> {p.q}
       </p>
 
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)] border border-line bg-void md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

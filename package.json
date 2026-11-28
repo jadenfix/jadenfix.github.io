@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "check": "node --experimental-strip-types scripts/contrast.mjs > /dev/null && node --experimental-strip-types scripts/uniform.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 import type { DirtyReason, SpanKind, SpanStatus } from './data';
+import { INK } from '../ink';
 
 export const ROW_H = 24;
 
@@ -14,10 +15,10 @@ export const KIND_SHORT: Record<SpanKind, string> = {
 };
 
 export const STATUS_COLOR: Record<SpanStatus, string> = {
-  Completed: '#8fb59a',
-  Failed: '#ec5c52',
-  Blocked: '#bfd0ea',
-  Running: '#f0b46e',
+  Completed: INK.green,
+  Failed: INK.red,
+  Blocked: INK.ice,
+  Running: INK.phos,
 };
 
 export const REASON_SHORT: Record<DirtyReason, string> = {

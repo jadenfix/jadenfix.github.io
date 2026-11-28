@@ -3,11 +3,12 @@ import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEve
 import { EDGES, Director, H, edgePath, geometry, motionKey, type DirectorUI, type Geom, type LogLine } from './credit/director';
 import { PAPER_SEEDS, availableActions, type ScorerName } from './credit/engine';
 import { CONDITIONS, GATES, PAPER, Protocol, type Condition, type Credit } from './credit/protocol';
+import { INK } from './ink';
 
-const RED = '#ec5c52';
-const PHOS = '#f0b46e';
-const ICE = '#bfd0ea';
-const BONE = '#e4ddce';
+const RED = INK.red;
+const PHOS = INK.phos;
+const ICE = INK.ice;
+const BONE = INK.bone;
 
 const SCORER_LABEL: Record<Condition, string> = {
   prompted: 'prompted',
@@ -119,7 +120,7 @@ export default function CreditSim() {
               value={p}
               onChange={(e) => onP(Number(e.target.value))}
               aria-label="probability that an unlock attempt succeeds"
-              className="h-4 w-full min-w-0 cursor-pointer appearance-none bg-transparent focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-phos [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-[7px] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-phos [&::-moz-range-track]:h-px [&::-moz-range-track]:bg-faint [&::-webkit-slider-runnable-track]:h-px [&::-webkit-slider-runnable-track]:bg-faint [&::-webkit-slider-thumb]:-mt-[5.5px] [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-[7px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-phos"
+              className="range w-full min-w-0"
             />
             <span className="w-[30px] tabular-nums text-bone">{p.toFixed(2)}</span>
           </label>
@@ -292,7 +293,7 @@ function Stage({ proto, seedIdx, scorer, active, paused, reduced, w, p }: StageP
             <span className="whitespace-nowrap text-bone">
               <span className="text-faint">&gt;</span> {log.action}
             </span>
-            <span className={`min-w-0 flex-1 truncate ${log.stuck ? 'text-[#ec5c52]/80' : 'text-dim'}`}>{log.obs}</span>
+            <span className={`min-w-0 flex-1 truncate ${log.stuck ? 'text-red/80' : 'text-dim'}`}>{log.obs}</span>
           </>
         ) : (
           <span className="min-w-0 flex-1 text-faint max-sm:line-clamp-2 max-sm:leading-tight sm:truncate">
@@ -305,7 +306,7 @@ function Stage({ proto, seedIdx, scorer, active, paused, reduced, w, p }: StageP
         )}
         <span
           className={`w-[118px] shrink-0 text-right transition-opacity duration-700 ${end ? 'opacity-100' : 'opacity-0'} ${
-            end === 'success' ? 'text-phos' : end === 'exhausted' ? 'text-[#ec5c52]' : 'text-dim'
+            end === 'success' ? 'text-phos' : end === 'exhausted' ? 'text-red' : 'text-dim'
           }`}
         >
           {end === 'success' ? 'reached the end' : end === 'exhausted' ? 'out of turns (15)' : end === 'failed' ? 'gave up' : ''}
@@ -318,14 +319,14 @@ function Stage({ proto, seedIdx, scorer, active, paused, reduced, w, p }: StageP
         <div className="flex h-[7px] min-w-0 flex-1 gap-px sm:gap-[2px]" aria-hidden>
           {pips.map((pip, i) => {
             const shown = i < k;
-            const c = pip.gate ? PHOS : '#9c9eac';
+            const c = pip.gate ? PHOS : INK.dim;
             return (
               <span
                 key={i}
                 className="h-full min-w-0 flex-1 transition-[background-color,box-shadow,opacity] duration-700"
                 style={{
                   background: shown && pip.ok ? c : 'transparent',
-                  boxShadow: `inset 0 0 0 1px ${shown ? c : '#222c48'}`,
+                  boxShadow: `inset 0 0 0 1px ${shown ? c : INK.line}`,
                   opacity: shown ? (pip.gate ? 0.9 : 0.45) : 1,
                 }}
               />
@@ -392,7 +393,7 @@ function Diagram({
         [10, H - 10, 1, -1],
         [geom.w - 10, H - 10, -1, -1],
       ].map(([x, y, sx, sy], i) => (
-        <path key={i} d={`M${x},${y + sy * corner} L${x},${y} L${x + sx * corner},${y}`} fill="none" stroke="#2f3a5c" strokeWidth={1} />
+        <path key={i} d={`M${x},${y + sy * corner} L${x},${y} L${x + sx * corner},${y}`} fill="none" stroke={INK.rule} strokeWidth={1} />
       ))}
 
       {/* edges: hairline base, then a layer that brightens with traffic */}
@@ -402,7 +403,7 @@ function Diagram({
         const tint = e.kind === 'pivot' ? PHOS : e.kind === 'reset' ? ICE : e.kind === 'retreat' ? BONE : RED;
         return (
           <g key={e.id}>
-            <path d={d} fill="none" stroke="#2f3a5c" strokeWidth={1} strokeDasharray={e.kind === 'retreat' ? '2 3' : undefined} />
+            <path d={d} fill="none" stroke={INK.rule} strokeWidth={1} strokeDasharray={e.kind === 'retreat' ? '2 3' : undefined} />
             <path
               d={d}
               fill="none"
@@ -419,7 +420,7 @@ function Diagram({
       {(['start', 'gate_2', 'gate_3', 'gate_4'] as const).map((g, i) => {
         const to = i < 3 ? GATES[i + 1] : 'success';
         return (
-          <text key={g} x={(n[g].x + n[to].x) / 2} y={geom.y0 - 6} textAnchor="middle" fontSize={9.5} fill="#586080" className="tabular-nums">
+          <text key={g} x={(n[g].x + n[to].x) / 2} y={geom.y0 - 6} textAnchor="middle" fontSize={9.5} fill={INK.faint} className="tabular-nums">
             p {p.toFixed(2)}
           </text>
         );
@@ -430,7 +431,7 @@ function Diagram({
         const c = counts[`o:${g}`] ?? 0;
         return (
           <g key={g}>
-            <circle cx={n[g].x} cy={n[g].y} r={geom.ring} fill="none" stroke="#2f3a5c" strokeWidth={1} strokeDasharray="1 2.5" />
+            <circle cx={n[g].x} cy={n[g].y} r={geom.ring} fill="none" stroke={INK.rule} strokeWidth={1} strokeDasharray="1 2.5" />
             <circle
               cx={n[g].x}
               cy={n[g].y}
@@ -457,7 +458,7 @@ function Diagram({
                 y1={n[g].y + Math.sin(r) * 4}
                 x2={n[g].x + Math.cos(r) * 6.5}
                 y2={n[g].y + Math.sin(r) * 6.5}
-                stroke="#586080"
+                stroke={INK.mute}
                 strokeWidth={1}
               />
             );
@@ -467,23 +468,23 @@ function Diagram({
       ))}
       <circle cx={n.success.x} cy={n.success.y} r={2.4} fill={PHOS} />
       <circle cx={n.success.x} cy={n.success.y} r={5.5} fill="none" stroke={PHOS} strokeOpacity={0.45} strokeWidth={1} />
-      <circle cx={n.jammed.x} cy={n.jammed.y} r={1.8} fill="#9c9eac" />
+      <circle cx={n.jammed.x} cy={n.jammed.y} r={1.8} fill={INK.dim} />
       <path
         d={`M${n.failure.x - 2.5},${n.failure.y - 2.5} L${n.failure.x + 2.5},${n.failure.y + 2.5} M${n.failure.x + 2.5},${n.failure.y - 2.5} L${n.failure.x - 2.5},${n.failure.y + 2.5}`}
-        stroke="#9c9eac"
+        stroke={INK.dim}
         strokeWidth={1}
       />
 
       {/* labels */}
       {labels.map(([node, text]) => (
-        <text key={node} x={clampX(n[node].x, 22)} y={geom.y0 - 24} textAnchor="middle" fontSize={10.5} fill="#9c9eac">
+        <text key={node} x={clampX(n[node].x, 22)} y={geom.y0 - 24} textAnchor="middle" fontSize={10.5} fill={INK.dim}>
           {text}
         </text>
       ))}
-      <text x={n.jammed.x + 9} y={n.jammed.y + 16} fontSize={10} fill="#586080">
+      <text x={n.jammed.x + 9} y={n.jammed.y + 16} fontSize={10} fill={INK.faint}>
         jammed
       </text>
-      <text x={n.failure.x + 9} y={n.failure.y + 16} fontSize={10} fill="#586080">
+      <text x={n.failure.x + 9} y={n.failure.y + 16} fontSize={10} fill={INK.faint}>
         failure
       </text>
 
@@ -545,7 +546,7 @@ function Diagram({
       ))}
       <g ref={pointRef} style={{ opacity: 0, transition: 'opacity 500ms ease' }}>
         <circle r={8} fill={PHOS} opacity={0.35} filter={`url(#${id}g)`} />
-        <circle r={2.7} fill="#f6dcb8" />
+        <circle r={2.7} fill={INK.glow} />
       </g>
     </svg>
   );
@@ -587,7 +588,7 @@ function CreditPanel({ credit, scorer, proto, k }: { credit: Credit; scorer: Sco
             <div key={g} className="grid grid-cols-[78px_minmax(0,1fr)] gap-x-2">
               <div className="whitespace-nowrap leading-[16px]">
                 <div className="text-[11px] text-dim">{GATE_LABEL[g]}</div>
-                <div className={`text-[11px] transition-colors duration-700 ${short ? (bad ? 'text-[#ec5c52]' : 'text-phos') : 'text-faint'}`}>
+                <div className={`text-[11px] transition-colors duration-700 ${short ? (bad ? 'text-red' : 'text-phos') : 'text-faint'}`}>
                   {short ? `→ ${short}` : k ? '→ random' : '·'}
                   {tie && <span className="text-faint"> (=)</span>}
                 </div>
@@ -596,9 +597,9 @@ function CreditPanel({ credit, scorer, proto, k }: { credit: Credit; scorer: Sco
                 <Bar name="unlock" v={q.unlock_gate} n={n.unlock_gate} color={PHOS} />
                 <Bar name="rattle" v={q.rattle_gate} n={n.rattle_gate} color={RED} />
                 {g === 'start' ? (
-                  <Bar name="force" v={q.force_gate} n={n.force_gate} color="#9c9eac" />
+                  <Bar name="force" v={q.force_gate} n={n.force_gate} color={INK.dim} />
                 ) : (
-                  <Bar name="retreat" v={q.retreat} n={n.retreat} color="#9c9eac" />
+                  <Bar name="retreat" v={q.retreat} n={n.retreat} color={INK.dim} />
                 )}
               </div>
             </div>
@@ -619,7 +620,7 @@ function Bar({ name, v, n, color }: { name: string; v: number | undefined; n: nu
   return (
     <div className="grid h-[16px] grid-cols-[50px_minmax(0,1fr)_38px_30px] items-center gap-x-2 text-[11px]">
       <span className="text-dim">{name}</span>
-      <span className="relative block h-[5px] bg-[#1a1918]">
+      <span className="relative block h-[5px] bg-well">
         <span
           className="absolute inset-y-0 left-0 block transition-[width] duration-[1100ms] ease-[cubic-bezier(0.2,0.7,0.2,1)]"
           style={{ width: `${pct}%`, background: color, opacity: 0.8 }}
@@ -661,7 +662,7 @@ function Results({
         {CONDITIONS.map((c) => {
           const sel = c === scorer;
           const base = c === 'prompted';
-          const col = sel ? PHOS : base ? ICE : '#9c9eac';
+          const col = sel ? PHOS : base ? ICE : INK.dim;
           const v = last?.mean[c];
           return (
             <Fragment key={c}>
@@ -690,9 +691,9 @@ function Spark({ values, color, strong, paper }: { values: number[]; color: stri
   const pts = values.map((v, i) => `${((i / 49) * Wd).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
   return (
     <svg viewBox={`0 0 ${Wd} ${Ht}`} preserveAspectRatio="none" className="block h-[16px] w-full overflow-visible" aria-hidden>
-      <line x1={0} x2={Wd} y1={Ht - 0.5} y2={Ht - 0.5} stroke="#222c48" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+      <line x1={0} x2={Wd} y1={Ht - 0.5} y2={Ht - 0.5} stroke={INK.line} strokeWidth={1} vectorEffect="non-scaling-stroke" />
       {paper !== null && (
-        <line x1={0} x2={Wd} y1={y(paper)} y2={y(paper)} stroke="#586080" strokeWidth={1} strokeDasharray="1 3" vectorEffect="non-scaling-stroke" />
+        <line x1={0} x2={Wd} y1={y(paper)} y2={y(paper)} stroke={INK.mute} strokeWidth={1} strokeDasharray="1 3" vectorEffect="non-scaling-stroke" />
       )}
       {values.length > 1 && (
         <polyline

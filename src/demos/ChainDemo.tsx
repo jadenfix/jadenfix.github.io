@@ -9,7 +9,7 @@ export const CHAIN_DEMO_HEIGHT = 620;
 
 type Tab = 'replay' | 'compare';
 const BTN =
-  'whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+  'toggle';
 
 export default function ChainDemo() {
   const wrapRef = useRef<HTMLDivElement>(null);

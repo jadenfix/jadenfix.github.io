@@ -1,6 +1,7 @@
 import type { Benchmarks } from './data';
+import { INK } from '../ink';
 
-const RED = '#ec5c52';
+const RED = INK.red;
 
 /** source keys look like [btc-blocks]; render them as superscript links */
 function Cited({ text, b }: { text: string; b: Benchmarks }) {

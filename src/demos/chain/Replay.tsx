@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { countBy, isDown, type Block, type Session } from './data';
+import { INK } from '../ink';
 
-const RED = '#ec5c52';
-const GREEN = '#8fb59a';
+const RED = INK.red;
+const GREEN = INK.green;
 const PHOS = 'rgb(var(--c-phos))';
 const BONE = 'rgb(var(--c-bone))';
 const DIM = 'rgb(var(--c-dim))';
@@ -361,7 +362,7 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
             step={100}
             value={Math.round(t)}
             onChange={(e) => seek(Number(e.target.value))}
-            className="h-4 min-w-0 flex-1 accent-[#f0b46e]"
+            className="range min-w-0 flex-1"
             aria-valuetext={fmtS(t)}
           />
         </label>

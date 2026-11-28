@@ -1,17 +1,10 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 /** the same 1px-track, square-thumb range input OrbitLab uses */
-export const RANGE =
-  'block h-5 w-full cursor-pointer appearance-none bg-transparent focus:outline-none ' +
-  '[&::-webkit-slider-runnable-track]:h-px [&::-webkit-slider-runnable-track]:bg-[#2f3a5c] ' +
-  '[&::-webkit-slider-thumb]:-mt-[5px] [&::-webkit-slider-thumb]:h-[11px] [&::-webkit-slider-thumb]:w-[11px] [&::-webkit-slider-thumb]:appearance-none ' +
-  '[&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-phos [&::-webkit-slider-thumb]:bg-void ' +
-  '[&::-moz-range-track]:h-px [&::-moz-range-track]:bg-[#2f3a5c] ' +
-  '[&::-moz-range-thumb]:h-[9px] [&::-moz-range-thumb]:w-[9px] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-phos [&::-moz-range-thumb]:bg-void ' +
-  'focus-visible:[&::-webkit-slider-thumb]:bg-phos focus-visible:[&::-moz-range-thumb]:bg-phos';
+export const RANGE = 'range block w-full';
 
 export const TOGGLE =
-  'whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+  'toggle';
 
 export const STAGE = 'relative aspect-square w-full overflow-hidden border border-line bg-void sm:aspect-[16/10]';
 

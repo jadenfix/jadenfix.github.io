@@ -1,6 +1,7 @@
 import { useMemo, type KeyboardEvent } from 'react';
 import type { DirtyReason, Edge, Span, SpanStatus } from './data';
 import { KIND_SHORT, REASON_SHORT, ROW_H, STATUS_COLOR } from './labels';
+import { INK } from '../ink';
 
 const GUTTER = 30;
 
@@ -57,8 +58,8 @@ export function Tree({
           const on = hot.has(`${e.from}>${e.to}`);
           return (
             <g key={`${e.from}>${e.to}`} style={{ transition: 'opacity 400ms' }} opacity={on ? 1 : 0.55}>
-              <path d={`M${x} ${y1} C${x - bulge} ${y1}, ${x - bulge} ${y2}, ${x} ${y2}`} fill="none" stroke={on ? '#f0b46e' : '#2f3a5c'} strokeWidth={on ? 1.2 : 1} />
-              <path d={`M${x - 4} ${y2 - 2.5} L${x} ${y2} L${x - 4} ${y2 + 2.5}`} fill="none" stroke={on ? '#f0b46e' : '#2f3a5c'} strokeWidth={1} />
+              <path d={`M${x} ${y1} C${x - bulge} ${y1}, ${x - bulge} ${y2}, ${x} ${y2}`} fill="none" stroke={on ? INK.phos : INK.rule} strokeWidth={on ? 1.2 : 1} />
+              <path d={`M${x - 4} ${y2 - 2.5} L${x} ${y2} L${x - 4} ${y2 + 2.5}`} fill="none" stroke={on ? INK.phos : INK.rule} strokeWidth={1} />
             </g>
           );
         })}
@@ -73,19 +74,19 @@ export function Tree({
           let tag: { text: string; color: string; pulse?: boolean };
           switch (st.kind) {
             case 'dirty':
-              tag = st.blocked ? { text: 'blocked', color: '#bfd0ea' } : { text: REASON_SHORT[st.reasons[0]], color: '#f0b46e' };
+              tag = st.blocked ? { text: 'blocked', color: INK.ice } : { text: REASON_SHORT[st.reasons[0]], color: INK.phos };
               break;
             case 'cached':
-              tag = { text: 'reused', color: '#586080' };
+              tag = { text: 'reused', color: INK.faint };
               break;
             case 'rollup':
-              tag = { text: st.changed ? st.status.toLowerCase() : 'from children', color: st.changed ? STATUS_COLOR[st.status] : '#9c9eac' };
+              tag = { text: st.changed ? st.status.toLowerCase() : 'from children', color: st.changed ? STATUS_COLOR[st.status] : INK.dim };
               break;
             case 'queued':
-              tag = { text: 'queued', color: '#9c9eac' };
+              tag = { text: 'queued', color: INK.dim };
               break;
             case 'running':
-              tag = { text: 'running', color: '#f0b46e', pulse: true };
+              tag = { text: 'running', color: INK.phos, pulse: true };
               break;
             default:
               tag = { text: st.status.toLowerCase(), color: STATUS_COLOR[st.status] };
@@ -125,7 +126,7 @@ export function Tree({
                     style={{
                       left: `${left}%`,
                       width: `${width}%`,
-                      background: st.kind === 'running' || st.kind === 'replayed' ? '#f0b46e' : st.kind === 'cached' ? '#586080' : '#9c9eac',
+                      background: st.kind === 'running' || st.kind === 'replayed' ? INK.phos : st.kind === 'cached' ? INK.mute : INK.dim,
                     }}
                   />
                 </span>

@@ -136,12 +136,12 @@ export default function MagnetosphereMode({ running, playing, onPlay }: { runnin
       sub: `theory ${fmtTime(th.drift)} · ${west ? 'westward' : 'eastward'}`,
       hot: !inside,
     },
-    { k: 'loss cone', v: `${lc.toFixed(1)}°`, sub: inside ? <span className="text-[#ec5c52]">pitch inside it: precipitating</span> : `at L = ${L_MID}; ${alpha}° is trapped` },
+    { k: 'loss cone', v: `${lc.toFixed(1)}°`, sub: inside ? <span className="text-red">pitch inside it: precipitating</span> : `at L = ${L_MID}; ${alpha}° is trapped` },
   ];
 
   const note = inside ? (
     <>
-      <span className="text-[#ec5c52]">Inside the loss cone.</span> A {alpha}° pitch angle would mirror where B = B<sub>eq</sub>/sin²α, which on these shells lies below 100 km, so
+      <span className="text-red">Inside the loss cone.</span> A {alpha}° pitch angle would mirror where B = B<sub>eq</sub>/sin²α, which on these shells lies below 100 km, so
       particles reach the atmosphere within half a bounce (red flashes) and are replaced at the injection site; at high energies some scatter out of the cone first.
     </>
   ) : kappa < 5 ? (
@@ -219,7 +219,7 @@ export default function MagnetosphereMode({ running, playing, onPlay }: { runnin
           <span className="relative mt-2 block">
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1/2 h-[3px] -translate-y-1/2 bg-[#ec5c52]/35"
+              className="pointer-events-none absolute top-1/2 h-[3px] -translate-y-1/2 bg-red/35"
               style={{ left: 5, width: `calc(${lcFrac} * (100% - 11px))` }}
             />
             <input

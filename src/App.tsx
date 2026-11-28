@@ -314,7 +314,7 @@ const postScene: Record<string, Scene> = {
 function SectionSheet({ scene }: { scene: Scene }) {
   return (
     <div className="mt-12 md:grid md:grid-cols-12">
-      <Sheet scene={scene} className="aspect-[2/1] sm:aspect-[5/2] md:col-span-9 md:col-start-4" />
+      <Sheet scene={scene} className="md:col-span-9 md:col-start-4" />
     </div>
   );
 }
@@ -370,7 +370,7 @@ function Rusty() {
   return (
     <div id="rusty" className="grid scroll-mt-24 gap-10 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-4">
-        <Sheet scene="crab" className="mb-8 aspect-[2/1] lg:aspect-[3/2]" />
+        <Sheet scene="crab" shape="plate" className="mb-8" />
         <div className="label">coding agent · rust</div>
         <h3 className="display mt-3 text-[44px] leading-none sm:text-[52px]">
           <a className="link-u" href="https://github.com/jadenfix/rusty" target="_blank" rel="noreferrer">
@@ -459,7 +459,7 @@ function PaperBlock({ p, i }: { p: Paper; i: number }) {
       </div>
       <div className="mb-8 mt-4 grid items-center gap-6 lg:grid-cols-12">
         <p className="max-w-[720px] text-[13px] leading-[1.85] text-dim lg:col-span-7">{p.teaser}</p>
-        {paperScene[p.slug] && <Sheet scene={paperScene[p.slug]} className="aspect-[2/1] lg:col-span-5" />}
+        {paperScene[p.slug] && <Sheet scene={paperScene[p.slug]} shape="sheet" className="lg:col-span-5" />}
       </div>
       <DemoNote {...p.note} />
       <Demo Comp={p.hero} h={520} />
@@ -613,7 +613,7 @@ function Projects() {
                     {p.name}
                   </a>
                 </h3>
-                {projectScene[p.id] && <Sheet scene={projectScene[p.id]} className="mt-6 aspect-[2/1] lg:aspect-[3/2]" />}
+                {projectScene[p.id] && <Sheet scene={projectScene[p.id]} shape="plate" className="mt-6" />}
               </div>
               <div className="lg:col-span-8">
                 <p className="text-[13px] leading-[1.85] text-dim">{p.body}</p>
@@ -771,7 +771,7 @@ function Contact() {
     <section id="contact" className="page">
       <Rule />
       <div className="mx-auto max-w-[760px] py-10 text-center">
-        <Sheet scene="teahouse" className="mb-12 aspect-[2/1]" />
+        <Sheet scene="teahouse" shape="sheet" className="mb-12" />
         <Reveal>
           <h2 className="display text-[42px] leading-[1.05] sm:text-[64px]">
             Building something <em className="italic text-phos">interesting</em>?
@@ -838,7 +838,7 @@ function PaperPage({ paper }: { paper: Paper }) {
           <Chip key={l.label} name={l.label} href={l.href} />
         ))}
       </Reveal>
-      {paperScene[paper.slug] && <Sheet key={paper.slug} scene={paperScene[paper.slug]} className="mt-10 aspect-[2/1] sm:aspect-[5/2]" />}
+      {paperScene[paper.slug] && <Sheet key={paper.slug} scene={paperScene[paper.slug]} className="mt-10" />}
       <Reveal delay={0.5} className="mt-12">
         <DemoNote {...paper.note} />
         <Demo Comp={paper.hero} h={520} />
@@ -877,7 +877,7 @@ function BlogIndex() {
       <Reveal delay={0.35}>
         <p className="mt-4 max-w-[520px] text-[13px] leading-[1.85] text-dim">Short pieces on evals, agents, and the statistics underneath them.</p>
       </Reveal>
-      <Sheet scene="writing" className="mt-10 aspect-[2/1] sm:aspect-[5/2]" />
+      <Sheet scene="writing" className="mt-10" />
       <ul className="mt-12">
         {posts.map((p) => (
           <Reveal as="li" delay={0.4} key={p.slug} className="border-t border-line">
@@ -913,7 +913,7 @@ function PostView({ post }: { post: Doc }) {
         <Reveal delay={0.4} className="mt-5 text-[12px] text-faint">
           {formatDate(post.date)} {post.read && <>· {post.read}</>}
         </Reveal>
-        <Sheet key={`art:${post.slug}`} scene={postScene[post.slug] ?? 'writing'} className="mt-10 aspect-[2/1]" />
+        <Sheet key={`art:${post.slug}`} scene={postScene[post.slug] ?? 'writing'} className="mt-10" />
         <Reveal key={post.slug} delay={0.55} className="mt-12">
           <Suspense fallback={null}>
             <Markdown source={post.body} demos={postDemos} />

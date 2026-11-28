@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { WINDOW, type Lane, type Point } from './session';
 import { useSize } from './useWidth';
 import { BONE, FAINT, ICE, LINE, PHOS } from './theme';
+import { INK } from '../ink';
 
 type Who = 'agent' | 'base';
 const COLOR: Record<Who, string> = { agent: PHOS, base: ICE };
@@ -68,7 +69,7 @@ export function QuoteChart({ history, decimals }: { history: Point[]; decimals: 
                   <circle key={`b${j}`} cx={x(i)} cy={y(v)} r={3} fill={COLOR[who]} />
                 ))}
                 {p[who].sells.map((v, j) => (
-                  <circle key={`s${j}`} cx={x(i)} cy={y(v)} r={2.6} fill="#0a1124" stroke={COLOR[who]} strokeWidth={1.3} />
+                  <circle key={`s${j}`} cx={x(i)} cy={y(v)} r={2.6} fill={INK.void} stroke={COLOR[who]} strokeWidth={1.3} />
                 ))}
               </g>
             ))}

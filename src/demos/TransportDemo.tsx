@@ -3,6 +3,7 @@ import { drawMain, drawStrip, iterAt, PHASES, phaseAt, TL } from './transport/dr
 import { useCanvas, useOnScreen, useReducedMotion, useSettled } from './transport/hooks';
 import { framesOf, loadData, planAt, solveScene, TOL, type Data, type Scene } from './transport/scene';
 import { dot, sum } from './transport/sinkhorn';
+import { INK } from './ink';
 
 /** epsilon stops, in squared latent units; 0.1 is the repo default, and 0.02, 0.1, 0.5, 2 carry OTT-JAX ground truth */
 const EPS_STOPS = [0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2] as const;
@@ -19,17 +20,10 @@ const sci = (v: number, d = 2) => {
   return `${m}e${Number(e)}`;
 };
 
-const RANGE =
-  'block h-5 w-full cursor-pointer appearance-none bg-transparent focus:outline-none ' +
-  '[&::-webkit-slider-runnable-track]:h-px [&::-webkit-slider-runnable-track]:bg-[#2f3a5c] ' +
-  '[&::-webkit-slider-thumb]:-mt-[5px] [&::-webkit-slider-thumb]:h-[11px] [&::-webkit-slider-thumb]:w-[11px] [&::-webkit-slider-thumb]:appearance-none ' +
-  '[&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-phos [&::-webkit-slider-thumb]:bg-void ' +
-  '[&::-moz-range-track]:h-px [&::-moz-range-track]:bg-[#2f3a5c] ' +
-  '[&::-moz-range-thumb]:h-[9px] [&::-moz-range-thumb]:w-[9px] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-phos [&::-moz-range-thumb]:bg-void ' +
-  'focus-visible:[&::-webkit-slider-thumb]:bg-phos focus-visible:[&::-moz-range-thumb]:bg-phos';
+const RANGE = 'range block w-full';
 
 const TOGGLE =
-  'whitespace-nowrap py-1 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-phos';
+  'toggle';
 
 function notes(d: Data, s: Scene | null): string[] {
   const { traj } = d;
@@ -116,7 +110,7 @@ export default function TransportDemo() {
     return { t: s.t, data, scene, P: s.P };
   };
   const blank = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
-    ctx.fillStyle = '#0a1124';
+    ctx.fillStyle = INK.void;
     ctx.fillRect(0, 0, w, h);
   };
   const repaintMain = useCanvas(boxRef, canvasRef, (ctx, w, h) => {
@@ -284,12 +278,12 @@ export default function TransportDemo() {
               <div className="text-dim">
                 y0{' '}
                 {y0.split('').map((c, i) => (
-                  <span key={i} className={changedLocal.has(i) && phase >= 1 ? 'text-[#ec5c52]' : 'text-bone'}>
+                  <span key={i} className={changedLocal.has(i) && phase >= 1 ? 'text-red' : 'text-bone'}>
                     {c}
                   </span>
                 ))}
               </div>
-              <div className="mt-0.5 text-[#ec5c52] transition-opacity duration-700" style={{ opacity: phase >= 1 ? 0.9 : 0 }}>
+              <div className="mt-0.5 text-red transition-opacity duration-700" style={{ opacity: phase >= 1 ? 0.9 : 0 }}>
                 f {data.traj.task.f}
               </div>
             </>
@@ -309,7 +303,7 @@ export default function TransportDemo() {
                 <span className="text-ice">dotted: outcome-only</span>
               </>
             ) : (
-              <span className="text-[#ec5c52]">critic energy on each step</span>
+              <span className="text-red">critic energy on each step</span>
             )}
           </span>
           <span>plan p · rows: attempt</span>
