@@ -222,7 +222,7 @@ export default function TransportDemo() {
       !live && allConverged,
     ],
     [
-      'sinkhorn divergence',
+      live ? 'final sinkhorn divergence' : 'sinkhorn divergence',
       scene ? sci(scene.div.value) : '...',
       par ? `OTT-JAX ${sci(par.preset.loss)} · Δ ${sci(par.lossRel, 0)}` : scene ? 'no OTT preset at this ε, α' : '',
       par?.ok ?? false,

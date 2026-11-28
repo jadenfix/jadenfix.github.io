@@ -200,7 +200,7 @@ function Stage({ proto, seedIdx, scorer, active, paused, reduced, w, p }: StageP
       onStep: (line, key, orbit) => {
         setLog(line);
         setEnd(null);
-        if (orbit) setFlash({ at: key.slice(2), id: ++flashId.current });
+        setFlash(orbit ? { at: key.slice(2), id: ++flashId.current } : null);
       },
       onStepEnd: (key, collecting) => {
         if (collecting) setCounts((c) => ({ ...c, [key]: (c[key] ?? 0) + 1 }));

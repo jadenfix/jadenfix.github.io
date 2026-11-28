@@ -148,6 +148,7 @@ function Demo({ data, visible, reduce }: { data: ReplayData; visible: boolean; r
   const [tour, setTour] = useState<boolean | null>(null);
   const [tourIdx, setTourIdx] = useState(0);
   const touring = (tour ?? !reduce) && visible;
+  const [byTour, setByTour] = useState(false); // the replay on screen was started by the tour, so pausing the tour holds it
 
   const span = selected ? byId.get(selected)! : null;
   const fork = forks.find((f) => f.fork === selected) ?? null;
@@ -163,6 +164,7 @@ function Demo({ data, visible, reduce }: { data: ReplayData; visible: boolean; r
     let ms: number;
     let fn: () => void;
     if (phase === 'replay') {
+      if (byTour && !touring) return;
       if (progress < steps.length) {
         ms = reduce ? 0 : STEP_MS;
         fn = () => setProgress((p) => p + 1);
@@ -181,6 +183,7 @@ function Demo({ data, visible, reduce }: { data: ReplayData; visible: boolean; r
         ms = 3000;
         fn = () => {
           setProgress(0);
+          setByTour(true);
           setPhase('replay');
         };
       } else {
@@ -194,9 +197,12 @@ function Demo({ data, visible, reduce }: { data: ReplayData; visible: boolean; r
     } else return;
     const id = window.setTimeout(fn, ms);
     return () => window.clearTimeout(id);
-  }, [visible, phase, progress, steps.length, touring, tourIdx, reduce, forks]);
+  }, [visible, phase, progress, steps.length, touring, tourIdx, reduce, forks, byTour]);
 
-  const takeOver = () => setTour(false);
+  const takeOver = () => {
+    setTour(false);
+    setByTour(false);
+  };
   const select = (id: string) => {
     takeOver();
     setSelected(id);

@@ -3,29 +3,34 @@ import { useEffect, useRef, useState } from 'react';
 import { DUR, EASE } from './motion';
 
 // Real sessions recorded by rusty's own `cargo xtask record`, idle pauses
-// trimmed. Notes paraphrase what each recording shows.
+// trimmed. Notes paraphrase what each recording shows. `ms` is the length of
+// the recording (scripts/recording.py prints it), so the player can let each
+// one finish.
 const sessions = [
-  { key: 'fix', cmd: 'fix the discount bug', src: '/media/rusty-hero.webp', note: 'Finds two real bugs in a discount module, fixes both, and proves it by running the tests.' },
-  { key: 'goal', cmd: '/goal', src: '/media/rusty-goal.webp', note: 'Plans, writes a CLI and its tests, runs them, checks edge cases by hand. It can only finish by handing over evidence.' },
-  { key: 'swarm', cmd: '/agents auto', src: '/media/rusty-swarm.webp', note: 'Four read-only workers audit four modules in parallel and merge a ranked bug list. The two real bugs come out on top.' },
-  { key: 'compact', cmd: '/compact', src: '/media/rusty-compact.webp', note: '12.6k tokens of context become 864, and the follow-up is answered without re-reading a file.' },
-  { key: 'models', cmd: '/model', src: '/media/rusty-models.webp', note: 'One model fixes the bug, a bigger one reviews the fix mid-session with the whole conversation in view.' },
-  { key: 'focus', cmd: '/view adhd', src: '/media/rusty-focus.webp', note: 'A three-bullet answer, a saved lesson, the permission classifier at work, and where every token went.' },
+  { key: 'fix', cmd: 'fix the discount bug', src: '/media/rusty-hero.webp', ms: 42500, note: 'Finds two real bugs in a discount module, fixes both, and proves it by running the tests.' },
+  { key: 'goal', cmd: '/goal', src: '/media/rusty-goal.webp', ms: 41020, note: 'Plans, writes a CLI and its tests, runs them, checks edge cases by hand. It can only finish by handing over evidence.' },
+  { key: 'swarm', cmd: '/agents auto', src: '/media/rusty-swarm.webp', ms: 66530, note: 'Four read-only workers audit four modules in parallel and merge a ranked bug list. The two real bugs come out on top.' },
+  { key: 'compact', cmd: '/compact', src: '/media/rusty-compact.webp', ms: 34230, note: '12.6k tokens of context become 864, and the follow-up is answered without re-reading a file.' },
+  { key: 'models', cmd: '/model', src: '/media/rusty-models.webp', ms: 29100, note: 'One model fixes the bug, a bigger one reviews the fix mid-session with the whole conversation in view.' },
+  { key: 'focus', cmd: '/view adhd', src: '/media/rusty-focus.webp', ms: 28180, note: 'A three-bullet answer, a saved lesson, the permission classifier at work, and where every token went.' },
 ];
+
+const HOLD_MS = 3000; // how long a finished recording's last frame stays up
 
 export default function RustyPlayer({ auto = false }: { auto?: boolean }) {
   const [i, setI] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [loaded, setLoaded] = useState<string | null>(null); // the session whose recording has arrived and started
   const s = sessions[i];
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: '-20% 0px' });
 
-  // walk through the sessions on its own until someone picks one
+  // walk through the sessions on its own until someone picks one: each plays to its end, holds, then gives way
   useEffect(() => {
-    if (!auto || touched || !inView) return;
-    const id = window.setTimeout(() => setI((v) => (v + 1) % sessions.length), 15000);
+    if (!auto || touched || !inView || loaded !== s.key) return;
+    const id = window.setTimeout(() => setI((v) => (v + 1) % sessions.length), s.ms + HOLD_MS);
     return () => window.clearTimeout(id);
-  }, [auto, touched, inView, i]);
+  }, [auto, touched, inView, loaded, s.key, s.ms]);
 
   useEffect(() => {
     const el = ref.current;
@@ -55,6 +60,7 @@ export default function RustyPlayer({ auto = false }: { auto?: boolean }) {
             key={s.key}
             src={s.src}
             alt={`rusty session: ${s.cmd}`}
+            onLoad={() => setLoaded(s.key)}
             className="absolute inset-0 h-full w-full object-contain"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

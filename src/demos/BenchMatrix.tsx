@@ -73,7 +73,13 @@ export default function BenchMatrix() {
   const harnesses = data?.harnesses.map((h) => h.id) ?? HARNESS_FALLBACK;
   const tasks = data?.tasks ?? TASK_FALLBACK;
   const vdef = VIEWS.find((v) => v.key === view) ?? VIEWS[0];
-  const selected = hot ?? pinned;
+  // with nothing under the cursor, the first run this view catches that the final-state check passed (else the first run)
+  const example = useMemo(() => {
+    const caught = grid.findIndex((r) => cellState(r, view) === 'looked');
+    return caught >= 0 ? caught : grid.findIndex((r) => r != null);
+  }, [grid, view]);
+  const chosen = hot ?? pinned;
+  const selected = chosen ?? (example >= 0 ? example : null);
   const run = selected == null ? undefined : grid[selected];
 
   const choose = (k: ViewKey) => {
@@ -213,8 +219,12 @@ export default function BenchMatrix() {
                             aria-label={label}
                             aria-pressed={pinned === idx}
                             disabled={!data}
-                            onMouseEnter={() => setHot(idx)}
+                            onMouseEnter={() => {
+                              setAuto(false);
+                              setHot(idx);
+                            }}
                             onFocus={() => {
+                              setAuto(false);
                               setFocusIdx(idx);
                               setPinned(idx);
                             }}
@@ -272,7 +282,10 @@ export default function BenchMatrix() {
       {/* the run under the cursor */}
       <div className="mt-6 h-[17.5rem] overflow-hidden border-t border-line pt-4 text-[11.5px] leading-[1.75] sm:h-[14.5rem]">
         {run && data ? (
-          <RunDetail run={run} data={data} />
+          <>
+            <RunDetail run={run} data={data} />
+            {chosen == null && <p className="mt-2 text-[11px] text-faint">the outlined cell, as an example. hover, tap, or arrow-key through any cell to read that run.</p>}
+          </>
         ) : (
           <p className="text-faint">
             hover, tap, or arrow-key through a cell to read that run's checks. each cell is one real, graded run; nothing here is simulated.

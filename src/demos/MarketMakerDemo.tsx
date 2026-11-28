@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { QuoteChart, Trace } from './mm/quotes';
-import { loadCore, loadSlice, Session, SYMBOLS, type Index, type Side, type Sym } from './mm/session';
+import { loadCore, loadSlice, Session, SYMBOLS, type Index, type Side, type Sym, WINDOW } from './mm/session';
 import type { AgentFile } from './mm/replay';
 import { useOnScreen, useReducedMotion } from './orbit/hooks';
 
@@ -56,7 +56,8 @@ export default function MarketMakerDemo() {
       (s) => {
         if (!live) return;
         const next = new Session(s, core.agent, info.baseline);
-        next.advance(1);
+        // open on a full window of quotes rather than one point: the fills and P&L of those seconds are the recorded ones
+        next.advance(WINDOW);
         setSess(next);
         setTick(0);
       },
