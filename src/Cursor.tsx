@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-// A small amber point with a slower ring that orbits after it. Over anything
+// A small point in the accent colour with a slower ring that orbits after it. Over anything
 // clickable the ring opens into terminal brackets. Fine pointers only; touch
 // devices and reduced-motion users keep the system cursor.
 

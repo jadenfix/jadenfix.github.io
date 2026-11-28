@@ -57,8 +57,8 @@ export function Tree({
           const on = hot.has(`${e.from}>${e.to}`);
           return (
             <g key={`${e.from}>${e.to}`} style={{ transition: 'opacity 400ms' }} opacity={on ? 1 : 0.55}>
-              <path d={`M${x} ${y1} C${x - bulge} ${y1}, ${x - bulge} ${y2}, ${x} ${y2}`} fill="none" stroke={on ? '#e8a96a' : '#34322e'} strokeWidth={on ? 1.2 : 1} />
-              <path d={`M${x - 4} ${y2 - 2.5} L${x} ${y2} L${x - 4} ${y2 + 2.5}`} fill="none" stroke={on ? '#e8a96a' : '#34322e'} strokeWidth={1} />
+              <path d={`M${x} ${y1} C${x - bulge} ${y1}, ${x - bulge} ${y2}, ${x} ${y2}`} fill="none" stroke={on ? '#f0b46e' : '#2f3a5c'} strokeWidth={on ? 1.2 : 1} />
+              <path d={`M${x - 4} ${y2 - 2.5} L${x} ${y2} L${x - 4} ${y2 + 2.5}`} fill="none" stroke={on ? '#f0b46e' : '#2f3a5c'} strokeWidth={1} />
             </g>
           );
         })}
@@ -73,19 +73,19 @@ export function Tree({
           let tag: { text: string; color: string; pulse?: boolean };
           switch (st.kind) {
             case 'dirty':
-              tag = st.blocked ? { text: 'blocked', color: '#c4ccde' } : { text: REASON_SHORT[st.reasons[0]], color: '#e8a96a' };
+              tag = st.blocked ? { text: 'blocked', color: '#bfd0ea' } : { text: REASON_SHORT[st.reasons[0]], color: '#f0b46e' };
               break;
             case 'cached':
-              tag = { text: 'reused', color: '#58554e' };
+              tag = { text: 'reused', color: '#586080' };
               break;
             case 'rollup':
-              tag = { text: st.changed ? st.status.toLowerCase() : 'from children', color: st.changed ? STATUS_COLOR[st.status] : '#8d887c' };
+              tag = { text: st.changed ? st.status.toLowerCase() : 'from children', color: st.changed ? STATUS_COLOR[st.status] : '#9c9eac' };
               break;
             case 'queued':
-              tag = { text: 'queued', color: '#8d887c' };
+              tag = { text: 'queued', color: '#9c9eac' };
               break;
             case 'running':
-              tag = { text: 'running', color: '#e8a96a', pulse: true };
+              tag = { text: 'running', color: '#f0b46e', pulse: true };
               break;
             default:
               tag = { text: st.status.toLowerCase(), color: STATUS_COLOR[st.status] };
@@ -125,7 +125,7 @@ export function Tree({
                     style={{
                       left: `${left}%`,
                       width: `${width}%`,
-                      background: st.kind === 'running' || st.kind === 'replayed' ? '#e8a96a' : st.kind === 'cached' ? '#58554e' : '#8d887c',
+                      background: st.kind === 'running' || st.kind === 'replayed' ? '#f0b46e' : st.kind === 'cached' ? '#586080' : '#9c9eac',
                     }}
                   />
                 </span>

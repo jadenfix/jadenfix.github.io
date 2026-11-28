@@ -10,11 +10,11 @@
 export type Kind = 'question' | 'segment' | 'summary' | 'final' | 'cot';
 
 export const FILL: Record<Kind, string> = {
-  question: '#c4ccde',
-  segment: '#8d887c',
-  cot: '#8d887c',
-  summary: '#e8a96a',
-  final: '#dcd6c8',
+  question: '#bfd0ea',
+  segment: '#9c9eac',
+  cot: '#9c9eac',
+  summary: '#f0b46e',
+  final: '#e4ddce',
 };
 
 export interface Step {

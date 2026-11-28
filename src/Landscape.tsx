@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { canHover } from './motion';
+import { HOURS, hourAt } from './palette';
 import { edgeMask, ramp } from './paper';
 import { setTime, useTime } from './theme';
 
 // The hero: one view over a mountain lake, painted three times in ink and
 // watercolour (day, dusk, night). The three sheets are stacked in register and
-// crossfaded by the time of day, so dragging the sun in the header relights
-// the valley: alpenglow on the snow at sunset, then the lanterns and the Milky
-// Way. The pointer carries a patch of the other half of the day with it.
+// crossfaded by the time of day, so turning the clock in the header
+// (src/TimeDial.tsx) relights the valley: alpenglow on the snow at sunset,
+// then the lanterns and the Milky Way. The pointer carries a patch of the
+// other half of the day with it.
 // (The companion scenes through the rest of the site are in src/Sheet.tsx.)
 
 const SHEETS = { day: '/media/lake-day.webp', dusk: '/media/lake-dusk.webp', night: '/media/lake-night.webp' };
@@ -29,12 +31,6 @@ const LANTERNS = [
   { x: 0.76, y: 0.66, dx: 16, dur: 29, delay: -9 },
   { x: 0.715, y: 0.71, dx: -40, dur: 40, delay: -30 },
 ];
-
-const HOURS = [
-  ['day', 0],
-  ['dusk', 0.5],
-  ['night', 1],
-] as const;
 
 export default function Landscape() {
   const p = useTime();
@@ -67,7 +63,7 @@ export default function Landscape() {
   };
 
   const part = night > 0.5 ? 'at night, under the Milky Way, with the lanterns lit' : dusk > 0.5 ? 'at dusk, with alpenglow on the snow' : 'by day';
-  const hour = p < 0.25 ? 'day' : p < 0.7 ? 'dusk' : 'night';
+  const hour = hourAt(p);
 
   return (
     <div className="relative">

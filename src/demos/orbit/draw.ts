@@ -1,6 +1,6 @@
 import { HORIZON, SHADOW, atPhi, atTime, type Orbit } from './physics';
 
-const VOID = '#0b0b0a';
+const VOID = '#0a1124';
 const PHOS = [232, 169, 106] as const;
 const BONE = [220, 214, 200] as const;
 const ICE = [196, 204, 222] as const;
@@ -39,7 +39,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, W: number, H: number, f
   // the innermost stable circular orbit, r = 6M, as a dotted reference
   ctx.save();
   ctx.setLineDash([1, 4]);
-  ctx.strokeStyle = 'rgba(88,85,78,0.55)';
+  ctx.strokeStyle = 'rgba(88,96,128,0.55)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.arc(cx, cy, 6 * s, 0, Math.PI * 2);
@@ -68,7 +68,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, W: number, H: number, f
   if (HORIZON * s > 3) {
     ctx.save();
     ctx.setLineDash([2, 3]);
-    ctx.strokeStyle = 'rgba(141,136,124,0.45)';
+    ctx.strokeStyle = 'rgba(156,158,172,0.45)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(cx, cy, HORIZON * s, 0, Math.PI * 2);
@@ -137,7 +137,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, W: number, H: number, f
   }
 
   // the first periapsis direction, for reading the advance by eye
-  ctx.strokeStyle = 'rgba(88,85,78,0.6)';
+  ctx.strokeStyle = 'rgba(88,96,128,0.6)';
   ctx.beginPath();
   ctx.moveTo(X(R / s + 1, 0), Y(0, 0));
   ctx.lineTo(X(o.rp * 0.92, 0), Y(0, 0));

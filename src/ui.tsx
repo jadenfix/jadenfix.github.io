@@ -232,7 +232,7 @@ export function SectionHead({ n, label, title, children }: { n: string; label: s
   );
 }
 
-/** The dotted section rule; a phosphor print head draws it across as it arrives. */
+/** The dotted section rule; a print head in the accent draws it across as it arrives. */
 export function Rule() {
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref);
@@ -246,7 +246,7 @@ export function Rule() {
 export function Figure({ children, caption, href, hrefLabel }: { children: ReactNode; caption: string; href?: string; hrefLabel?: string }) {
   return (
     <figure>
-      <div className="overflow-hidden border border-line bg-black">{children}</div>
+      <div className="overflow-hidden border border-line bg-panel">{children}</div>
       <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="label">{caption}</span>
         {href && (

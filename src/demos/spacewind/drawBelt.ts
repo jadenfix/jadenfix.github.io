@@ -75,11 +75,11 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
 
   // ---- background
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#0b0b0a';
+  ctx.fillStyle = '#0a1124';
   ctx.fillRect(0, 0, w, h);
   const vg = ctx.createRadialGradient(p.cx, p.cy, 0, p.cx, p.cy, Math.max(w, h) * 0.7);
-  vg.addColorStop(0, 'rgba(26,25,23,0.55)');
-  vg.addColorStop(1, 'rgba(11,11,10,0)');
+  vg.addColorStop(0, 'rgba(22,30,52,0.55)');
+  vg.addColorStop(1, 'rgba(10,17,36,0)');
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, w, h);
 
@@ -93,7 +93,7 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     const sx = p.cx + (xr / dz) * p.f * 0.09;
     const sy = p.cy - (up / dz) * p.f * 0.09;
     if (sx < 0 || sy < 0 || sx > w || sy > h) continue;
-    ctx.fillStyle = `rgba(196,204,222,${st.a})`;
+    ctx.fillStyle = `rgba(191,208,234,${st.a})`;
     ctx.fillRect(sx, sy, 1, 1);
   }
 
@@ -123,7 +123,7 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
       }
       const far = back / (N + 1) > 0;
       const a = (home ? 0.2 : 0.11) * (far ? 0.5 : 1);
-      ctx.strokeStyle = `rgba(220,214,200,${a})`;
+      ctx.strokeStyle = `rgba(228,221,206,${a})`;
       ctx.stroke();
     }
   }
@@ -132,8 +132,8 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
   const rE = p.f / Math.sqrt(D * D - 1);
   // a thin limb of atmosphere
   const at = ctx.createRadialGradient(p.cx, p.cy, rE * 0.98, p.cx, p.cy, rE * 1.22);
-  at.addColorStop(0, 'rgba(196,204,222,0.16)');
-  at.addColorStop(1, 'rgba(196,204,222,0)');
+  at.addColorStop(0, 'rgba(191,208,234,0.16)');
+  at.addColorStop(1, 'rgba(191,208,234,0)');
   ctx.fillStyle = at;
   ctx.beginPath();
   ctx.arc(p.cx, p.cy, rE * 1.22, 0, Math.PI * 2);
@@ -147,13 +147,13 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
   const body = ctx.createRadialGradient(p.cx + (lx / ll) * rE * 0.45 * lit, p.cy + (ly / ll) * rE * 0.45 * lit, rE * 0.05, p.cx, p.cy, rE);
   body.addColorStop(0, '#22211e');
   body.addColorStop(0.6, '#141412');
-  body.addColorStop(1, '#0d0d0c');
+  body.addColorStop(1, '#0c1428');
   ctx.fillStyle = body;
   ctx.beginPath();
   ctx.arc(p.cx, p.cy, rE, 0, Math.PI * 2);
   ctx.fill();
   // graticule on the near hemisphere
-  ctx.strokeStyle = 'rgba(196,204,222,0.13)';
+  ctx.strokeStyle = 'rgba(191,208,234,0.13)';
   ctx.beginPath();
   const onNear = (x: number, y: number, z: number) => {
     project(p, x, y, z, tmp);
@@ -188,12 +188,12 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     }
   }
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(196,204,222,0.32)';
+  ctx.strokeStyle = 'rgba(191,208,234,0.32)';
   ctx.beginPath();
   ctx.arc(p.cx, p.cy, rE, 0, Math.PI * 2);
   ctx.stroke();
   // dipole axis stubs out of the poles
-  ctx.strokeStyle = 'rgba(220,214,200,0.28)';
+  ctx.strokeStyle = 'rgba(228,221,206,0.28)';
   ctx.beginPath();
   for (const sgn of [1, -1]) {
     project(p, 0, 0, sgn * 1.02, tmp);
@@ -267,7 +267,7 @@ export function drawBelt(ctx: CanvasRenderingContext2D, lay: CanvasRenderingCont
     const rad = 3 + 16 * Math.sqrt(k);
     const g = lay.createRadialGradient(tmp[0], tmp[1], 0, tmp[0], tmp[1], rad);
     g.addColorStop(0, `rgba(236,92,82,${(0.85 * (1 - k)).toFixed(3)})`);
-    g.addColorStop(0.4, `rgba(232,169,106,${(0.25 * (1 - k)).toFixed(3)})`);
+    g.addColorStop(0.4, `rgba(240,180,110,${(0.25 * (1 - k)).toFixed(3)})`);
     g.addColorStop(1, 'rgba(236,92,82,0)');
     lay.fillStyle = g;
     lay.beginPath();
