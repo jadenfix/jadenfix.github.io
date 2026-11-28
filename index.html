@@ -7,12 +7,15 @@
     <meta name="description" content="Jaden Fix is a software engineer in San Francisco building agents and the systems they run on. Platform & Applied AI at AfterQuery; previously Scale AI and Roe (YC)." />
     <meta property="og:title" content="Jaden Fix" />
     <meta property="og:description" content="Agents, RL, and the systems they run on." />
-    <meta property="og:image" content="https://jadenfix.github.io/media/blackhole-poster.jpg" />
-    <meta name="theme-color" content="#0b0b0a" />
+    <meta property="og:image" content="https://jadenfix.github.io/media/lake-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a1124" />
     <script>
       // the remembered time of day's background, before anything paints (src/theme.ts sets the rest)
       try {
         var bg = localStorage.getItem('jf:time-bg');
+        // nothing remembered: noon's paper for a light scheme (midnight is the stylesheet's default)
+        if (!bg && matchMedia('(prefers-color-scheme: light)').matches) bg = '#f8f1e4';
         if (/^#[0-9a-f]{6}$/i.test(bg)) {
           document.documentElement.style.background = bg;
           document.querySelector('meta[name="theme-color"]').setAttribute('content', bg);

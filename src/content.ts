@@ -5,7 +5,6 @@ export const links = {
   github: 'https://github.com/jadenfix',
   linkedin: 'https://linkedin.com/in/jadenfix',
   email: 'mailto:jadenfix123@gmail.com',
-  renderer: 'https://github.com/jadenfix/jadenfix/blob/main/scripts/blackhole.py',
   constellation: 'https://github.com/jadenfix/jadenfix/blob/main/scripts/constellation.py',
 };
 

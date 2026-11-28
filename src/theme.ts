@@ -8,11 +8,13 @@ import { COLOR_KEYS, NUM_KEYS, labsAt, mixLabs, rgbToHex, toPalette, type Lab, t
 // Tailwind's opacity modifiers keep working). Two motions only: a sweep when
 // the time is set from afar (a click on the dial, the command bar), and a
 // short crossfade when the text flips at sunset. Neither runs under reduced
-// motion. Midnight is the default, whatever the OS prefers.
+// motion. With nothing remembered, the OS decides: noon for a light scheme,
+// midnight for a dark one.
 
 const KEY = 'jf:time';
 const BG_KEY = 'jf:time-bg'; // read by the inline script in index.html, before anything paints
 export const DEFAULT_TIME = 1;
+const osTime = () => (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 0 : DEFAULT_TIME);
 
 type Mix = { labs: Record<ColorKey, Lab>; nums: Record<NumKey, number> };
 
@@ -23,9 +25,9 @@ function readStored(): number {
     const v = parseFloat(window.localStorage.getItem(KEY) ?? '');
     if (Number.isFinite(v)) return Math.min(1, Math.max(0, v));
   } catch {
-    /* storage blocked: midnight */
+    /* storage blocked: go by the OS */
   }
-  return DEFAULT_TIME;
+  return osTime();
 }
 
 let pos = typeof window !== 'undefined' ? readStored() : DEFAULT_TIME;
@@ -70,8 +72,6 @@ function write(m: Mix) {
   for (const k of NUM_KEYS) set(`--${kebab(k)}`, palette.nums[k].toFixed(3));
   const dark = palette.nums.ink < 0.5;
   set('color-scheme', dark ? 'dark' : 'light');
-  // how photographs of the night sit on the page: printed into paper by day, lit onto it after dark
-  set('--blend', dark ? 'screen' : 'multiply');
   const bg = rgbToHex(palette.colors.void);
   if (written.meta !== bg) {
     written.meta = bg;

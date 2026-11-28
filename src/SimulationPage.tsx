@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import Sheet from './Sheet';
 import { loadBeacon, loadDelft, verifyBeacon, type Beacon, type Delft } from './demos/simulation/data';
 import BeaconEvidence from './sim/BeaconEvidence';
 import BellAnytime from './sim/BellAnytime';
@@ -111,6 +112,10 @@ export default function SimulationPage() {
           </Reveal>
         </div>
       </section>
+
+      <div className="page mt-16">
+        <Sheet scene="observatory" />
+      </div>
 
       <Section n="01" label="the boundary" title="A perfect copy leaves nothing to find">
         <P>
