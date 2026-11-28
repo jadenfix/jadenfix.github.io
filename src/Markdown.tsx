@@ -89,7 +89,7 @@ export function Markdown({ source, compact = false, demos }: { source: string; c
     const img = line.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/);
     if (img) {
       blocks.push(
-        <figure key={k++} className="border border-line bg-black">
+        <figure key={k++} className="border border-line bg-panel">
           <img src={img[2]} alt={img[1]} className="w-full" loading="lazy" />
         </figure>,
       );

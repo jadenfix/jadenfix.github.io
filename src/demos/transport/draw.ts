@@ -1,6 +1,6 @@
 import type { Data, Scene } from './scene';
 
-const VOID = '#0b0b0a';
+const VOID = '#0a1124';
 const PHOS = [232, 169, 106] as const;
 const BONE = [220, 214, 200] as const;
 const ICE = [196, 204, 222] as const;

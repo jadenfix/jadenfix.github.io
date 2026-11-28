@@ -79,7 +79,7 @@ export default function CommandBar() {
         hint: 'set the hour: noon is light, midnight dark',
         run: () => {
           const p = getTime();
-          return `it's ${clockAt(p)} here, ${partOfDay(p)}. try time noon, time dusk, time 21:30, time now (san francisco's hour), or drag the sun in the header.`;
+          return `it's ${clockAt(p)} here, ${partOfDay(p)}. try time noon, time dusk, time 21:30, time now (san francisco's hour), or turn the clock in the header.`;
         },
       },
       ...TIMES.map(([name, hint, m]): Cmd => ({ name: `time ${name}`, hint, run: toTime(m), deep: true })),

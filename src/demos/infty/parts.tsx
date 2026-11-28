@@ -29,7 +29,7 @@ export function ContextBar({ parts, peak, max }: { parts: Part[]; peak: number; 
             width: `${(p.len / max) * 100}%`,
             background: FILL[p.kind],
             opacity: p.kind === 'segment' || p.kind === 'cot' ? 0.7 : 0.95,
-            boxShadow: i ? 'inset 1px 0 0 #0b0b0a' : undefined,
+            boxShadow: i ? 'inset 1px 0 0 #0a1124' : undefined,
           }}
         />
       ))}
@@ -69,8 +69,8 @@ export function SawChart({
       <svg width={w} height={h} className="absolute left-0 top-0" aria-hidden>
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={padL} x2={w - 8} y1={y(v)} y2={y(v)} stroke={v === maxSeq ? '#ec5c52' : '#252421'} strokeOpacity={v === maxSeq ? 0.55 : 1} strokeDasharray={v === maxSeq ? '3 3' : '1 3'} />
-            <text x={padL - 6} y={y(v) + 3} textAnchor="end" fontSize={9} fill="#58554e">
+            <line x1={padL} x2={w - 8} y1={y(v)} y2={y(v)} stroke={v === maxSeq ? '#ec5c52' : '#222c48'} strokeOpacity={v === maxSeq ? 0.55 : 1} strokeDasharray={v === maxSeq ? '3 3' : '1 3'} />
+            <text x={padL - 6} y={y(v) + 3} textAnchor="end" fontSize={9} fill="#586080">
               {v}
             </text>
           </g>
@@ -80,22 +80,22 @@ export function SawChart({
         </text>
         {peak > 0 && (
           <>
-            <line x1={padL} x2={w - 8} y1={y(peak)} y2={y(peak)} stroke="#e8a96a" strokeOpacity={0.35} strokeDasharray="1 2" />
-            <text x={w - 10} y={y(peak) - 4} textAnchor="end" fontSize={9} fill="#e8a96a" fillOpacity={0.7}>
+            <line x1={padL} x2={w - 8} y1={y(peak)} y2={y(peak)} stroke="#f0b46e" strokeOpacity={0.35} strokeDasharray="1 2" />
+            <text x={w - 10} y={y(peak) - 4} textAnchor="end" fontSize={9} fill="#f0b46e" fillOpacity={0.7}>
               inftythink peak {peak}
             </text>
           </>
         )}
-        <text x={padL} y={h - 3} fontSize={9} fill="#58554e">
+        <text x={padL} y={h - 3} fontSize={9} fill="#586080">
           0
         </text>
-        <text x={w - 8} y={h - 3} textAnchor="end" fontSize={9} fill="#58554e">
+        <text x={w - 8} y={h - 3} textAnchor="end" fontSize={9} fill="#586080">
           {n} generated
         </text>
-        <path d={path(cot)} fill="none" stroke="#dcd6c8" strokeOpacity={0.55} strokeWidth={1.2} />
-        <path d={path(infty)} fill="none" stroke="#e8a96a" strokeWidth={1.4} />
-        {c && <circle cx={x(c[0])} cy={y(c[1])} r={2.5} fill="#dcd6c8" />}
-        {f && <circle cx={x(f[0])} cy={y(f[1])} r={2.5} fill="#e8a96a" />}
+        <path d={path(cot)} fill="none" stroke="#e4ddce" strokeOpacity={0.55} strokeWidth={1.2} />
+        <path d={path(infty)} fill="none" stroke="#f0b46e" strokeWidth={1.4} />
+        {c && <circle cx={x(c[0])} cy={y(c[1])} r={2.5} fill="#e4ddce" />}
+        {f && <circle cx={x(f[0])} cy={y(f[1])} r={2.5} fill="#f0b46e" />}
       </svg>
     </div>
   );

@@ -1,6 +1,6 @@
-export const PHOS = '#e8a96a';
-export const ICE = '#c4ccde';
+export const PHOS = '#f0b46e';
+export const ICE = '#bfd0ea';
 export const RED = '#ec5c52';
-export const BONE = '#dcd6c8';
-export const FAINT = '#58554e';
-export const LINE = '#252421';
+export const BONE = '#e4ddce';
+export const FAINT = '#586080';
+export const LINE = '#222c48';

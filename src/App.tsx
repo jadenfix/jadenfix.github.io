@@ -176,7 +176,7 @@ function NavLink({ href, label, active = false }: { href: string; label: string;
       className={`relative transition-colors duration-short hover:text-bone ${active ? 'text-bone' : ''}`}
     >
       {text}
-      {/* the section you're in: a short amber underline grows out of the middle */}
+      {/* the section you're in: a short underline in the accent grows out of the middle */}
       <span
         aria-hidden
         className={`absolute inset-x-0 -bottom-1.5 h-px origin-center bg-phos transition-transform duration-base ease-out ${active ? 'scale-x-100' : 'scale-x-0'}`}
@@ -235,7 +235,7 @@ function Header({ pageKey }: { pageKey: string }) {
           <NavLink href="#/blog" label="writing" active={active === 'writing' || pageKey === 'blog' || pageKey.startsWith('post:')} />
         </nav>
         <div className="flex items-center gap-4 text-faint sm:gap-5">
-          {/* between md and lg the nav needs the room: the dial stays, the clock steps out */}
+          {/* between md and lg the nav needs the room: the dial stays, san francisco's clock steps out */}
           <span className="hidden whitespace-nowrap sm:inline md:hidden lg:inline" title="Local time in San Francisco">
             <span className="mr-1.5 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-phos/80" />
             sf <Readout key={time} value={time} className="inline-block min-w-[8ch]" />
@@ -345,7 +345,7 @@ function Hero() {
           platform &amp; applied ai at <a className="link-u text-bone" href="https://www.afterquery.com" target="_blank" rel="noreferrer">afterquery</a> · previously scale ai, roe (yc)
         </motion.p>
         <motion.p initial={{ opacity: 0 }} animate={stage >= 2 ? { opacity: 1 } : {}} transition={{ duration: DUR.slow, ease: EASE.out, delay: 0.6 }} className="mt-10 text-[11px] text-faint">
-          one view, painted three times: drag the sun in the header to change the hour
+          one view, painted three times: pick day, dusk or night in the header, or turn the clock to any hour
           <span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">, or move your cursor over the painting to carry the other half of the day across it</span>
         </motion.p>
       </div>

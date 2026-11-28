@@ -311,6 +311,16 @@ export function clockAt(p: number) {
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 }
 
+/** the three hours the paintings were made at, and where each sits on the spectrum */
+export const HOURS = [
+  ['day', 0],
+  ['dusk', 0.5],
+  ['night', 1],
+] as const;
+export type Hour = (typeof HOURS)[number][0];
+/** which of the three the page is nearest at p */
+export const hourAt = (p: number): Hour => (p < 0.25 ? 'day' : p < 0.7 ? 'dusk' : 'night');
+
 /** the name of the stretch of day at p */
 export function partOfDay(p: number) {
   if (p < 0.12) return 'noon';

@@ -40,7 +40,7 @@ export default function RustyPlayer({ auto = false }: { auto?: boolean }) {
   }, []);
 
   return (
-    <div ref={ref} className="border border-line bg-black" tabIndex={-1}>
+    <div ref={ref} className="border border-line bg-void" tabIndex={-1}>
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-[11px] text-faint">
         <span>
           <span className="text-dim">~/shop</span> <span className="text-phos">›</span> rusty <span className="text-bone">{s.cmd}</span>

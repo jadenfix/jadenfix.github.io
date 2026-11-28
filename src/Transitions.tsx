@@ -3,8 +3,8 @@ import { EASE, GLYPH_TICK, GLYPHS, cssEase, reducedMotion } from './motion';
 import { onScrollFrame } from './scroll';
 
 /**
- * Between pages the screen refreshes like a CRT: a hard cut to the void, then
- * a phosphor scanline sweeps down and the new page develops behind it, a row
+ * Between pages the sheet is changed: a hard cut to the page colour, then a
+ * line in the accent sweeps down and the new page develops behind it, a row
  * of characters dissolving along its edge. Compositor-only (WAAPI transforms
  * and opacity); the glyph row is one text node updated at the glyph rate.
  */
@@ -79,7 +79,7 @@ export function RouteVeil({ pageKey }: { pageKey: string }) {
 }
 
 /**
- * Reading progress as a thin phosphor dash along the header's bottom edge.
+ * Reading progress as a thin dash in the accent along the header's bottom edge.
  * Transform only; nothing runs unless the page is scrolling.
  */
 export function ScrollProgress({ show }: { show: boolean }) {

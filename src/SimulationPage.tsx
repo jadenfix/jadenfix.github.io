@@ -196,7 +196,7 @@ export default function SimulationPage() {
               {simPapers.map((p) => (
                 <Reveal as="li" key={p.slug} className="border-t border-line py-7">
                   <a href={`${PDF}${p.slug}.pdf`} target="_blank" rel="noreferrer" className="group grid grid-cols-[84px_1fr] gap-5 sm:grid-cols-[112px_1fr] sm:gap-7">
-                    <span className="relative block overflow-hidden border border-line bg-black">
+                    <span className="relative block overflow-hidden border border-line bg-panel">
                       <img
                         src={`${PDF}${p.slug}.jpg`}
                         alt=""

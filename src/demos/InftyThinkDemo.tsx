@@ -207,7 +207,7 @@ export default function InftyThinkDemo() {
     <div ref={wrapRef} className="font-mono text-bone" style={{ opacity: seen ? 1 : 0, transition: reduce ? undefined : 'opacity 1s ease' }}>
       {header}
       <p className="mt-2 line-clamp-2 text-[11px] leading-[1.55] text-dim" title={p.q}>
-        <span className="text-[#c4ccde]">q</span> {p.q}
+        <span className="text-[#bfd0ea]">q</span> {p.q}
       </p>
 
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)] border border-line bg-void md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

@@ -50,21 +50,23 @@
   :focus-visible { outline: 1px solid rgb(var(--c-phos) / 0.85); outline-offset: 3px; }
 }
 
-/* Instrument screens. The demos draw with dark palettes of their own (on
-   #0b0b0a), so whatever the time of day each one sits on a patch of
-   instrument black: the variables are pinned inside it. A dark screen set
-   into the page, with a hairline and a soft shadow. */
+/* Instrument screens. The demos draw with a dark palette of their own, so
+   whatever the time of day each one sits on a patch of midnight: the
+   variables are pinned back to the night stop inside it (keep in sync with
+   'midnight' in src/palette.ts, which is also what the demos' canvases paint
+   with). At midnight the frame all but disappears; by day it is an indigo
+   panel set into the paper, with a hairline and a soft shadow. */
 .screen-vars, .screen {
-  --c-void: 11 11 10;
-  --c-panel: 18 18 17;
-  --c-line: 37 36 33;
-  --c-bone: 220 214 200;
-  --c-dim: 141 136 124;
-  --c-faint: 100 97 90;
-  --c-phos: 232 169 106;
-  --c-ice: 196 204 222;
-  --c-sel: 232 169 106;
-  --c-sel-ink: 11 11 10;
+  --c-void: 10 17 36;
+  --c-panel: 16 24 46;
+  --c-line: 34 44 72;
+  --c-bone: 228 221 206;
+  --c-dim: 156 158 172;
+  --c-faint: 109 114 137;
+  --c-phos: 240 180 110;
+  --c-ice: 191 208 234;
+  --c-sel: 240 180 110;
+  --c-sel-ink: 10 17 36;
   --ink: 0;
   color-scheme: dark;
 }
@@ -93,7 +95,7 @@
   .chip {
     @apply relative isolate inline-flex items-center gap-1 border border-line px-2 py-[3px] font-mono text-[11px] lowercase text-bone/90 transition-colors;
   }
-  /* a faint amber fill wipes in from the left, the arrow leans toward where it goes */
+  /* a faint fill of the accent wipes in from the left, the arrow leans toward where it goes */
   a.chip::before {
     content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(var(--c-phos) / 0.09);
     transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease-crisp);
@@ -119,7 +121,7 @@
 /* a glyph drawn over a letter that is still laid out, invisibly, beneath it */
 .decode-glyph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.42em; line-height: 1; font-style: normal; }
 
-/* section rules: a phosphor print head draws the dots across */
+/* section rules: a print head in the accent draws the dots across */
 .rule { position: relative; overflow: hidden; }
 .rule::after {
   content: ''; position: absolute; top: 0; bottom: 0; left: -14px; right: 0;
@@ -135,7 +137,7 @@
     repeating-linear-gradient(to right, rgb(var(--c-phos) / 0.55) 0 4px, transparent 4px 7px);
 }
 
-/* index rows: an amber tick rises at the left edge, the name leans in */
+/* index rows: a tick in the accent rises at the left edge, the name leans in */
 .row-tick { transform: scaleY(0); transition: transform 260ms var(--ease-crisp); }
 .row-name { display: inline-block; transition: transform 320ms var(--ease-crisp), color var(--dur-micro) var(--ease-crisp); }
 .row[data-hot='1'] .row-tick { transform: scaleY(1); }
@@ -201,7 +203,7 @@
   .lantern-glow { opacity: 0.8; }
 }
 
-/* pointer: an amber point and a slow ring that opens into [ ] over links */
+/* pointer: a point in the accent and a slow ring that opens into [ ] over links */
 html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 html.custom-cursor input[type='range'] { cursor: none !important; }
 .cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 70; opacity: 0; transition: opacity 0.3s; }
@@ -221,5 +223,7 @@ html.custom-cursor input[type='range'] { cursor: none !important; }
   /* the header's small controls keep their size and reach a little past their edges instead */
   header button:not(.aspect-square) { position: relative; min-height: 0; }
   header button::before { content: ''; position: absolute; inset: -10px; }
+  /* the day, dusk, night buttons sit edge to edge: they reach up and down only */
+  header button.seg::before { inset: -10px 0; }
   #contact a { display: inline-block; padding-block: 11px; }
 }

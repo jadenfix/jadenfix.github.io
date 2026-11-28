@@ -16,8 +16,8 @@ export const KIND_SHORT: Record<SpanKind, string> = {
 export const STATUS_COLOR: Record<SpanStatus, string> = {
   Completed: '#8fb59a',
   Failed: '#ec5c52',
-  Blocked: '#c4ccde',
-  Running: '#e8a96a',
+  Blocked: '#bfd0ea',
+  Running: '#f0b46e',
 };
 
 export const REASON_SHORT: Record<DirtyReason, string> = {

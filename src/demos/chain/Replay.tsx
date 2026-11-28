@@ -361,7 +361,7 @@ export function Replay({ session, visible, reduce }: { session: Session; visible
             step={100}
             value={Math.round(t)}
             onChange={(e) => seek(Number(e.target.value))}
-            className="h-4 min-w-0 flex-1 accent-[#e8a96a]"
+            className="h-4 min-w-0 flex-1 accent-[#f0b46e]"
             aria-valuetext={fmtS(t)}
           />
         </label>

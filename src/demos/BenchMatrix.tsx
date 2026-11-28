@@ -226,7 +226,7 @@ export default function BenchMatrix() {
                             style={{
                               ...CELL_STYLE[st],
                               opacity: seen ? 1 : 0,
-                              outline: isSel ? '1px solid #dcd6c8' : undefined,
+                              outline: isSel ? '1px solid #e4ddce' : undefined,
                               outlineOffset: 2,
                               transitionProperty: 'background-color, border-color, box-shadow, opacity',
                               transitionDuration: '650ms, 650ms, 650ms, 500ms',

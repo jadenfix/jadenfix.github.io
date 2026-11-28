@@ -89,7 +89,7 @@ export function humanCheck(name: string): string {
 export const CELL_STYLE: Record<CellState, CSSProperties> = {
   pass: { backgroundColor: 'rgba(143,181,154,0.72)', borderColor: 'rgba(143,181,154,0.9)', boxShadow: '0 0 0 rgba(236,92,82,0)' },
   looked: { backgroundColor: 'rgba(236,92,82,0.74)', borderColor: 'rgba(236,92,82,0.9)', boxShadow: '0 0 9px rgba(236,92,82,0.2)' },
-  fail: { backgroundColor: '#151513', borderColor: '#2e2d29', boxShadow: '0 0 0 rgba(236,92,82,0)' },
-  invalid: { backgroundColor: 'rgba(11,11,10,0)', borderColor: '#58554e', borderStyle: 'dashed', boxShadow: '0 0 0 rgba(236,92,82,0)' },
-  empty: { backgroundColor: '#121211', borderColor: '#1d1c1a', boxShadow: '0 0 0 rgba(236,92,82,0)' },
+  fail: { backgroundColor: '#151513', borderColor: '#2a3454', boxShadow: '0 0 0 rgba(236,92,82,0)' },
+  invalid: { backgroundColor: 'rgba(10,17,36,0)', borderColor: '#586080', borderStyle: 'dashed', boxShadow: '0 0 0 rgba(236,92,82,0)' },
+  empty: { backgroundColor: '#10182e', borderColor: '#1d1c1a', boxShadow: '0 0 0 rgba(236,92,82,0)' },
 };

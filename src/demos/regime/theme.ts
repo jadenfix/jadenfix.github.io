@@ -1,12 +1,12 @@
 export const C = {
-  void: '#0b0b0a',
-  panel: '#121211',
-  line: '#252421',
-  bone: '#dcd6c8',
-  dim: '#8d887c',
-  faint: '#58554e',
-  phos: '#e8a96a',
-  ice: '#c4ccde',
+  void: '#0a1124',
+  panel: '#10182e',
+  line: '#222c48',
+  bone: '#e4ddce',
+  dim: '#9c9eac',
+  faint: '#586080',
+  phos: '#f0b46e',
+  ice: '#bfd0ea',
   red: '#ec5c52',
 } as const;
 
