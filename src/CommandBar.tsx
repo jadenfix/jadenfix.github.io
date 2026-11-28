@@ -18,13 +18,13 @@ const solar = (m: number) => {
 };
 const toTime = (m: number) => () => void setTime(positionAt(solar(m)), { sweep: true });
 const TIMES: [string, string, number][] = [
-  ['noon', 'paper white', 720],
-  ['morning', 'rose, like the afternoon', 540],
-  ['afternoon', 'rose', 900],
+  ['noon', 'paper and ink', 720],
+  ['morning', 'warm paper, like the afternoon', 540],
+  ['afternoon', 'warm paper', 900],
   ['sunset', 'the light turns', 1025],
-  ['dusk', 'red', 1080],
-  ['night', 'deep red', 1260],
-  ['midnight', 'black, the default', 1440],
+  ['dusk', 'alpenglow, blue shadow', 1080],
+  ['night', 'indigo', 1260],
+  ['midnight', 'the milky way, lanterns lit', 1440],
 ];
 
 /** "time 21:30", "time 9", "time 7:15pm" → minutes past midnight */

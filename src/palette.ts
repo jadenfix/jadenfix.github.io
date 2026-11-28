@@ -1,9 +1,11 @@
-// The day, as colour. The page runs along one spectrum, from noon (paper white)
-// through a rose afternoon and a red dusk to midnight (the original black).
-// Every token is defined at a handful of named stops and interpolated in
-// OKLab, which is perceptually even, so the middle of a blend never goes grey
-// or muddy. Pure maths, no DOM: scripts/contrast.mjs runs it in Node to prove
-// every text colour clears WCAG AA against the background at every position.
+// The day, as colour. The page runs along one spectrum that follows the
+// painting in the hero: noon (paper and ink) through a warm afternoon and the
+// gold of late light, then down into a blue dusk and on to midnight (the
+// painting's night sky, lit by lanterns). Every token is defined at a handful
+// of named stops and interpolated in OKLab, which is perceptually even, so the
+// middle of a blend never goes grey or muddy. Pure maths, no DOM:
+// scripts/contrast.mjs runs it in Node to prove every text colour clears WCAG
+// AA against the background at every position.
 
 /** colour tokens, as hex at the stops and as sRGB 0..255 triplets once mixed */
 export const COLOR_KEYS = [
@@ -13,26 +15,21 @@ export const COLOR_KEYS = [
   'bone', // primary text
   'dim', // secondary text, body copy
   'faint', // tertiary text: hints, metadata
-  'phos', // the accent
-  'ice', // the cool accent
+  'phos', // the accent: the red of the gate by day, lantern light after dark
+  'ice', // the cool accent: lake water by day, moonlit snow after dark
   'shadow', // what shadows are made of
   'edge', // the hairline around the dark instrument screens
-  'scan', // the scanlines
   'sel', // selection background
   'selInk', // selection text
-  'diskCool', // the hero's accretion disk, outer and cooler
-  'diskHot', // the hero's accretion disk, inner and hotter
-  'star', // the hero's stars
 ] as const;
 export type ColorKey = (typeof COLOR_KEYS)[number];
 
 export const NUM_KEYS = [
-  'grain', // film grain opacity
-  'scanA', // scanline opacity
+  'grain', // paper grain opacity
   'shadowA', // shadow strength
   'edgeA', // opacity of that hairline
   'screenShadowA', // their drop shadow
-  'ink', // 0: light on dark (emissive), 1: dark ink on paper
+  'ink', // 0: light on dark (lit), 1: dark ink on paper
 ] as const;
 export type NumKey = (typeof NUM_KEYS)[number];
 
@@ -49,26 +46,22 @@ export type Palette = { colors: Record<ColorKey, RGB>; nums: Record<NumKey, numb
  */
 export const STOPS: StopDef[] = [
   {
+    // paper, ink, and the red of the gate in the shallows
     name: 'noon',
     at: 0,
-    void: '#fbf8f4',
-    panel: '#f2ede6',
-    line: '#e2d9cf',
-    bone: '#1c1514',
-    dim: '#5a504c',
-    faint: '#867b75',
-    phos: '#b3301d',
-    ice: '#3c4870',
-    shadow: '#3b1d16',
-    edge: '#3b1d16',
-    scan: '#3b1d16',
-    sel: '#b3301d',
-    selInk: '#fbf8f4',
-    diskCool: '#c0391f',
-    diskHot: '#1c1514',
-    star: '#5a504c',
-    grain: 0.035,
-    scanA: 0.014,
+    void: '#f8f1e4',
+    panel: '#f0e7d6',
+    line: '#dfd3bf',
+    bone: '#1e2528',
+    dim: '#4d5859',
+    faint: '#7b827c',
+    phos: '#ad3a1b',
+    ice: '#1f5d63',
+    shadow: '#2a3336',
+    edge: '#2a3336',
+    sel: '#ad3a1b',
+    selInk: '#f8f1e4',
+    grain: 0.045,
     shadowA: 0.16,
     edgeA: 0.12,
     screenShadowA: 0.32,
@@ -77,76 +70,63 @@ export const STOPS: StopDef[] = [
   {
     name: 'afternoon',
     at: 0.25,
-    void: '#f8e7e3',
-    panel: '#f0d9d4',
-    line: '#e3c2bc',
-    bone: '#2a0e11',
-    dim: '#653437',
-    faint: '#986264',
-    phos: '#a51d29',
-    ice: '#414676',
-    shadow: '#4a0f14',
-    edge: '#4a0f14',
-    scan: '#4a0f14',
-    sel: '#a51d29',
-    selInk: '#f8e7e3',
-    diskCool: '#b8222e',
-    diskHot: '#2a0e11',
-    star: '#653437',
-    grain: 0.04,
-    scanA: 0.018,
-    shadowA: 0.2,
+    void: '#f6ead6',
+    panel: '#eee0c8',
+    line: '#dccbb0',
+    bone: '#22221f',
+    dim: '#54534b',
+    faint: '#827c6e',
+    phos: '#a5351a',
+    ice: '#235a60',
+    shadow: '#33291c',
+    edge: '#33291c',
+    sel: '#a5351a',
+    selInk: '#f6ead6',
+    grain: 0.045,
+    shadowA: 0.18,
     edgeA: 0.14,
-    screenShadowA: 0.38,
+    screenShadowA: 0.36,
     ink: 1,
   },
   {
+    // the paper warms as the snow takes the alpenglow
     name: 'late light',
     at: 0.42,
-    void: '#eeb0a6',
-    panel: '#e8a69c',
-    line: '#d48a80',
-    bone: '#260609',
-    dim: '#53171c',
-    faint: '#7a3035',
-    phos: '#760a15',
-    ice: '#2e2c5c',
-    shadow: '#4a0a10',
-    edge: '#4a0a10',
-    scan: '#4a0a10',
-    sel: '#760a15',
-    selInk: '#eeb0a6',
-    diskCool: '#8a0f1a',
-    diskHot: '#260609',
-    star: '#53171c',
-    grain: 0.045,
-    scanA: 0.02,
-    shadowA: 0.24,
+    void: '#f1cfa6',
+    panel: '#eac49a',
+    line: '#d6aa7d',
+    bone: '#2a1a10',
+    dim: '#58392a',
+    faint: '#7d5a45',
+    phos: '#86260f',
+    ice: '#1d4650',
+    shadow: '#4a2a14',
+    edge: '#4a2a14',
+    sel: '#86260f',
+    selInk: '#f1cfa6',
+    grain: 0.05,
+    shadowA: 0.22,
     edgeA: 0.2,
     screenShadowA: 0.42,
     ink: 1,
   },
   {
+    // the valley drops into blue shadow; the first lantern is lit
     name: 'sunset',
     at: 0.42,
-    void: '#8e1b21',
-    panel: '#9a232a',
-    line: '#b4474c',
-    bone: '#fff2ec',
-    dim: '#f7cbc3',
-    faint: '#e39a92',
-    phos: '#ffd48a',
-    ice: '#e2e5ff',
-    shadow: '#2a0306',
+    void: '#3b3566',
+    panel: '#453f72',
+    line: '#5d578a',
+    bone: '#fff1e6',
+    dim: '#e0d0dc',
+    faint: '#b3a3c0',
+    phos: '#ffcf8f',
+    ice: '#d5e3f5',
+    shadow: '#141230',
     edge: '#ffffff',
-    scan: '#ffffff',
-    sel: '#ffd48a',
-    selInk: '#5a0a0f',
-    diskCool: '#ff9f72',
-    diskHot: '#fff6e8',
-    star: '#ffd9cf',
+    sel: '#ffcf8f',
+    selInk: '#2a2550',
     grain: 0.05,
-    scanA: 0.022,
     shadowA: 0.5,
     edgeA: 0.12,
     screenShadowA: 0.5,
@@ -155,24 +135,19 @@ export const STOPS: StopDef[] = [
   {
     name: 'dusk',
     at: 0.5,
-    void: '#6c1217',
-    panel: '#7a191f',
-    line: '#953539',
-    bone: '#fdeee8',
-    dim: '#ecbcb5',
-    faint: '#c98882',
-    phos: '#ffc779',
-    ice: '#d8ddf6',
-    shadow: '#1e0204',
+    void: '#262d58',
+    panel: '#2f3764',
+    line: '#474f7c',
+    bone: '#faece2',
+    dim: '#d3c8d6',
+    faint: '#9f9bb8',
+    phos: '#ffc681',
+    ice: '#cfdcf2',
+    shadow: '#0c1030',
     edge: '#ffffff',
-    scan: '#ffffff',
-    sel: '#ffc779',
-    selInk: '#4a080c',
-    diskCool: '#f08a5c',
-    diskHot: '#fff3e2',
-    star: '#f3cfc8',
+    sel: '#ffc681',
+    selInk: '#1d2348',
     grain: 0.05,
-    scanA: 0.02,
     shadowA: 0.55,
     edgeA: 0.1,
     screenShadowA: 0.55,
@@ -181,54 +156,44 @@ export const STOPS: StopDef[] = [
   {
     name: 'night',
     at: 0.75,
-    void: '#250709',
-    panel: '#2f0b0e',
-    line: '#4a1b1f',
-    bone: '#efdcd5',
-    dim: '#b98e89',
-    faint: '#8a5f5d',
-    phos: '#f29a62',
-    ice: '#c9cbe3',
+    void: '#111a36',
+    panel: '#182242',
+    line: '#2c385c',
+    bone: '#ece4d6',
+    dim: '#afb2c2',
+    faint: '#7c829c',
+    phos: '#f5b673',
+    ice: '#c3d3ec',
     shadow: '#000000',
     edge: '#ffffff',
-    scan: '#ffffff',
-    sel: '#f29a62',
-    selInk: '#250709',
-    diskCool: '#d2563a',
-    diskHot: '#ffeedd',
-    star: '#d9c4c6',
+    sel: '#f5b673',
+    selInk: '#111a36',
     grain: 0.05,
-    scanA: 0.018,
     shadowA: 0.7,
-    edgeA: 0.08,
+    edgeA: 0.09,
     screenShadowA: 0.6,
     ink: 0,
   },
   {
-    // the original site, untouched except faint, lifted to 3:1
+    // the night sky of the painting, and lantern light for the accent
     name: 'midnight',
     at: 1,
-    void: '#0b0b0a',
-    panel: '#121211',
-    line: '#252421',
-    bone: '#dcd6c8',
-    dim: '#8d887c',
-    faint: '#64615a',
-    phos: '#e8a96a',
-    ice: '#c4ccde',
+    void: '#0a1124',
+    panel: '#10182e',
+    line: '#222c48',
+    bone: '#e4ddce',
+    dim: '#9c9eac',
+    faint: '#6d7289',
+    phos: '#f0b46e',
+    ice: '#bfd0ea',
     shadow: '#000000',
     edge: '#ffffff',
-    scan: '#ffffff',
-    sel: '#e8a96a',
-    selInk: '#0b0b0a',
-    diskCool: '#c85c28',
-    diskHot: '#fff2d7',
-    star: '#c4ccde',
+    sel: '#f0b46e',
+    selInk: '#0a1124',
     grain: 0.05,
-    scanA: 0.018,
     shadowA: 0.8,
-    edgeA: 0,
-    screenShadowA: 0,
+    edgeA: 0.08,
+    screenShadowA: 0.55,
     ink: 0,
   },
 ];

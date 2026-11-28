@@ -28,7 +28,7 @@ export const STAGGER = 0.07;
 /** how often scrambling glyphs change, in ms; slower than the frame rate on purpose */
 export const GLYPH_TICK = 55;
 
-/** the characters things decode from: the same ramp the black hole is drawn in */
+/** the characters things decode from, lightest to heaviest */
 export const GLYPHS = '·:-=+*#%░▒';
 
 export const glyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];

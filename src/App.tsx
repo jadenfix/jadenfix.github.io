@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type LazyExoticComponent, type ReactNode } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
-import AsciiHole from './AsciiHole';
+import Landscape from './Landscape';
+import Sheet, { type Scene } from './Sheet';
 import CommandBar from './CommandBar';
 import Cursor from './Cursor';
 import { Markdown } from './Markdown';
@@ -224,7 +225,7 @@ function Header({ pageKey }: { pageKey: string }) {
     <header className={`sticky top-0 z-40 transition-colors duration-500 ${scrolled ? 'border-b border-line bg-void/85 backdrop-blur-md' : 'border-b border-transparent'}`}>
       <div className="page flex h-14 items-center justify-between gap-4 text-[12px]">
         <a href="#top" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-bone">
-          <span className="inline-block h-[11px] w-[6px] animate-blink bg-phos" aria-hidden />
+          <span className="inline-block h-[10px] w-[10px] rotate-[-4deg] rounded-[2px] bg-phos" aria-hidden />
           jaden fix
         </a>
         <nav className="hidden items-center gap-6 text-dim md:flex">
@@ -258,7 +259,7 @@ function Footer() {
   return (
     <footer className="page mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-[11px] text-faint">
       <span>© {new Date().getFullYear()} jaden fix · press / to get around</span>
-      <span>hero drawn in characters from the schwarzschild geodesic equation</span>
+      <span>one view in ink and watercolour, painted at three hours</span>
     </footer>
   );
 }
@@ -274,48 +275,65 @@ function Demo({ Comp, h = 420 }: { Comp: Lazy; h?: number }) {
   );
 }
 
+// ------------------------------------------------------------------ the paintings
+// Which scene stands beside what (the scenes themselves are in src/Sheet.tsx).
+const paperScene: Record<string, Scene> = {
+  'branch-aware': 'pine', // a tree of branches, one of them a loop
+  'predictive-stochastic-modeling': 'bear', // bear markets
+  'critique-transport': 'ferry', // moving mass across at least cost
+};
+const projectScene: Record<string, Scene> = {
+  'fullstack-bench': 'clouds', // a simulated cloud, and instruments that watch it
+  spacewind: 'sail',
+  'simulation-theory': 'observatory',
+  replaykit: 'stones', // fork a step, take the other line across
+  drl4mm: 'market', // quoting both sides
+  arrha: 'bridge', // a chain that holds with a plank missing
+  inftythink: 'steps', // climbing in bounded stages
+};
+const postScene: Record<string, Scene> = {
+  'a-machine-quant-needs-a-proof-checker': 'market',
+  'asking-the-agent': 'paints',
+  'being-honest-about-what-needs-work': 'cairns',
+  'evals-are-statistics': 'clouds',
+  'everything-is-sales': 'teahouse',
+  'getting-into-ai-from-another-major': 'steps',
+  'ks-all-the-way-down': 'stones',
+  'loop-action-bias': 'pine',
+  'productivity-and-the-missing-plugs': 'confluence',
+  'simulation-is-an-eval': 'observatory',
+  'the-bottom-of-the-next-room': 'steps',
+  'the-rise-of-the-forward-deployed-engineer': 'ferry',
+  'the-verification-bottleneck': 'bridge',
+  'three-acts-of-econometrics': 'bear',
+  'two-labs-and-a-gpu': 'market',
+  'understanding-the-roles': 'teahouse',
+  'what-a-pilot-has-to-prove': 'sail',
+};
+/** a painting under a section head, in the content column */
+function SectionSheet({ scene }: { scene: Scene }) {
+  return (
+    <div className="mt-12 md:grid md:grid-cols-12">
+      <Sheet scene={scene} className="aspect-[2/1] sm:aspect-[5/2] md:col-span-9 md:col-start-4" />
+    </div>
+  );
+}
+
 // ------------------------------------------------------------------ home
 function Hero() {
   const [stage, setStage] = useState(0);
-  const [view, setView] = useState<'ascii' | 'render'>('ascii');
   const sky = useRef<HTMLDivElement>(null);
   useRecede(sky);
   return (
-    <section id="top" className="page pt-6 sm:pt-10">
-      {/* the sky sits a layer back: as you scroll it drifts slower than the page, shrinks a touch and dims */}
-      {/* (its own background: the ray-traced views blend into the page colour, inside this layer) */}
-      <div ref={sky} className="bg-void will-change-transform">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: DUR.develop, ease: EASE.out }} className="relative">
-        <div className={`transition-opacity duration-1000 ${view === 'ascii' ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
-          <AsciiHole reveal="/media/hero-smooth.webp" />
-        </div>
-        {view === 'render' && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: DUR.slow, ease: EASE.out }} className="absolute inset-0 flex items-center justify-center">
-            <img
-              src="/media/blackhole.webp"
-              alt="The same black hole, ray-traced at full resolution."
-              className="max-h-full w-full object-contain"
-              style={{
-                filter: 'invert(var(--ink)) hue-rotate(calc(var(--ink) * 180deg))',
-                mixBlendMode: 'var(--blend)' as never,
-                // feathered, so the frame's edge never shows against a coloured page
-                maskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)',
-              }}
-            />
-          </motion.div>
-        )}
-        <div className="absolute bottom-1 right-0 flex gap-3 text-[11px]">
-          {(['ascii', 'render'] as const).map((v) => (
-            <button key={v} onClick={() => setView(v)} className={view === v ? 'text-phos' : 'text-faint hover:text-dim'} aria-pressed={view === v}>
-              [ {v === 'ascii' ? 'characters' : 'ray-traced'} ]
-            </button>
-          ))}
-        </div>
-      </motion.div>
+    <section id="top" className="page pt-4 sm:pt-6">
+      {/* the painting sits a layer back: as you scroll it drifts slower than the page, shrinks a touch and dims */}
+      <div ref={sky} className="will-change-transform">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: DUR.develop, ease: EASE.out }}>
+          <Landscape />
+        </motion.div>
       </div>
 
-      <div className="relative z-[1] mx-auto mt-4 max-w-[760px] text-center">
+      <div className="relative z-[1] mx-auto mt-6 max-w-[760px] text-center">
         <h1 className="display text-[56px] leading-none sm:text-[96px]">
           <Typed text="Jaden Fix" speed={95} delay={900} onDone={() => setStage(1)} />
         </h1>
@@ -327,7 +345,8 @@ function Hero() {
           platform &amp; applied ai at <a className="link-u text-bone" href="https://www.afterquery.com" target="_blank" rel="noreferrer">afterquery</a> · previously scale ai, roe (yc)
         </motion.p>
         <motion.p initial={{ opacity: 0 }} animate={stage >= 2 ? { opacity: 1 } : {}} transition={{ duration: DUR.slow, ease: EASE.out, delay: 0.6 }} className="mt-10 text-[11px] text-faint">
-          move your cursor over the black hole: it reveals the ray-traced view underneath, and bends the starlight around it
+          one view, painted three times: drag the sun in the header to change the hour
+          <span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">, or move your cursor over the painting to carry the other half of the day across it</span>
         </motion.p>
       </div>
     </section>
@@ -351,6 +370,7 @@ function Rusty() {
   return (
     <div id="rusty" className="grid scroll-mt-24 gap-10 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-4">
+        <Sheet scene="crab" className="mb-8 aspect-[2/1] lg:aspect-[3/2]" />
         <div className="label">coding agent · rust</div>
         <h3 className="display mt-3 text-[44px] leading-none sm:text-[52px]">
           <a className="link-u" href="https://github.com/jadenfix/rusty" target="_blank" rel="noreferrer">
@@ -385,7 +405,8 @@ function Experience() {
     <section id="experience" className="page">
       <Rule />
       <SectionHead n="04" label="experience" title="Where I’ve worked" />
-      <div className="mt-12 md:grid md:grid-cols-12">
+      <SectionSheet scene="cairns" />
+      <div className="mt-8 md:grid md:grid-cols-12">
         <ol className="md:col-span-9 md:col-start-4">
           {roles.map((r) => (
             <Reveal as="li" key={r.org} className="grid gap-2 border-t border-line py-6 sm:grid-cols-[170px_1fr] sm:gap-8">
@@ -436,7 +457,10 @@ function PaperBlock({ p, i }: { p: Paper; i: number }) {
           </a>
         </div>
       </div>
-      <p className="mb-8 mt-4 max-w-[720px] text-[13px] leading-[1.85] text-dim">{p.teaser}</p>
+      <div className="mb-8 mt-4 grid items-center gap-6 lg:grid-cols-12">
+        <p className="max-w-[720px] text-[13px] leading-[1.85] text-dim lg:col-span-7">{p.teaser}</p>
+        {paperScene[p.slug] && <Sheet scene={paperScene[p.slug]} className="aspect-[2/1] lg:col-span-5" />}
+      </div>
       <DemoNote {...p.note} />
       <Demo Comp={p.hero} h={520} />
     </Reveal>
@@ -589,6 +613,7 @@ function Projects() {
                     {p.name}
                   </a>
                 </h3>
+                {projectScene[p.id] && <Sheet scene={projectScene[p.id]} className="mt-6 aspect-[2/1] lg:aspect-[3/2]" />}
               </div>
               <div className="lg:col-span-8">
                 <p className="text-[13px] leading-[1.85] text-dim">{p.body}</p>
@@ -629,7 +654,8 @@ function Writing() {
     <section id="writing" className="page">
       <Rule />
       <SectionHead n="06" label="writing" title="Notes" />
-      <div className="mt-12 md:grid md:grid-cols-12">
+      <SectionSheet scene="writing" />
+      <div className="mt-8 md:grid md:grid-cols-12">
         <ul className="md:col-span-9 md:col-start-4">
           {posts.slice(0, 4).map((p) => (
             <Reveal as="li" key={p.slug} className="border-t border-line">
@@ -663,7 +689,8 @@ function Tempera() {
         Something I’m building on my own time, mostly in Rust. Agents that act in the real world should do it under explicit authority, inside a
         sandbox, with memory they can cite and a receipt for everything consequential.
       </SectionHead>
-      <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <SectionSheet scene="paints" />
+      <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {tempera.map((l, i) => (
           <Reveal key={l.label} className={`bg-void p-6 ${i === tempera.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
             <div className="label">
@@ -692,7 +719,8 @@ function OpenSource() {
     <section id="open-source" className="page">
       <Rule />
       <SectionHead n="05" label="open source" title="Merged upstream" />
-      <div className="mt-12 md:grid md:grid-cols-12">
+      <SectionSheet scene="confluence" />
+      <div className="mt-8 md:grid md:grid-cols-12">
         <ul className="md:col-span-9 md:col-start-4">
           {upstream.map((u) => (
             <Reveal as="li" key={u.href} className="border-t border-line">
@@ -743,6 +771,7 @@ function Contact() {
     <section id="contact" className="page">
       <Rule />
       <div className="mx-auto max-w-[760px] py-10 text-center">
+        <Sheet scene="teahouse" className="mb-12 aspect-[2/1]" />
         <Reveal>
           <h2 className="display text-[42px] leading-[1.05] sm:text-[64px]">
             Building something <em className="italic text-phos">interesting</em>?
@@ -809,6 +838,7 @@ function PaperPage({ paper }: { paper: Paper }) {
           <Chip key={l.label} name={l.label} href={l.href} />
         ))}
       </Reveal>
+      {paperScene[paper.slug] && <Sheet key={paper.slug} scene={paperScene[paper.slug]} className="mt-10 aspect-[2/1] sm:aspect-[5/2]" />}
       <Reveal delay={0.5} className="mt-12">
         <DemoNote {...paper.note} />
         <Demo Comp={paper.hero} h={520} />
@@ -847,7 +877,8 @@ function BlogIndex() {
       <Reveal delay={0.35}>
         <p className="mt-4 max-w-[520px] text-[13px] leading-[1.85] text-dim">Short pieces on evals, agents, and the statistics underneath them.</p>
       </Reveal>
-      <ul className="mt-14">
+      <Sheet scene="writing" className="mt-10 aspect-[2/1] sm:aspect-[5/2]" />
+      <ul className="mt-12">
         {posts.map((p) => (
           <Reveal as="li" delay={0.4} key={p.slug} className="border-t border-line">
             <a href={`#/blog/${p.slug}`} className="group grid gap-2 py-7 sm:grid-cols-[150px_1fr] sm:gap-8">
@@ -882,6 +913,7 @@ function PostView({ post }: { post: Doc }) {
         <Reveal delay={0.4} className="mt-5 text-[12px] text-faint">
           {formatDate(post.date)} {post.read && <>· {post.read}</>}
         </Reveal>
+        <Sheet key={`art:${post.slug}`} scene={postScene[post.slug] ?? 'writing'} className="mt-10 aspect-[2/1]" />
         <Reveal key={post.slug} delay={0.55} className="mt-12">
           <Suspense fallback={null}>
             <Markdown source={post.body} demos={postDemos} />
