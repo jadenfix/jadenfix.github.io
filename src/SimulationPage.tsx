@@ -4,33 +4,40 @@ import { loadBeacon, loadDelft, verifyBeacon, type Beacon, type Delft } from './
 import BeaconEvidence from './sim/BeaconEvidence';
 import BellAnytime from './sim/BellAnytime';
 import PrecisionLine from './sim/PrecisionLine';
+import ResetLab from './sim/ResetLab';
 import RenderField from './sim/RenderField';
 import TwoStreams from './sim/TwoStreams';
 import { Chip, Decode, DemoNote, Reveal, Rule } from './ui';
 
 // #/simulation: can you tell, from inside, whether a world is rendered?
-// Four instruments on real data, then the three papers they come from.
+// Real data and a synthetic reset experiment.
 
 const REPO = 'https://github.com/jadenfix/simulation-theory';
 const PDF = `${import.meta.env.BASE_URL}papers/`;
 
 const simPapers = [
   {
+    slug: 'when-to-reset',
+    title: 'When to reset a simulated world',
+    line: 'Working paper · Two games agree on singles and pairs. A third flip breaks the tie. Why does the best fixed rule stay for twenty?',
+    pages: 5,
+  },
+  {
     slug: 'pricing-a-bell-simulator',
     title: 'Pricing a Bell simulator',
-    line: 'If a classical machine had to fake a Bell test, what would it cost? Precision, memory, leaks and noise, each with a price and a trial count to catch it.',
+    line: 'Randomly switching between two coarse settings can hide rounding error on a single trial. What if the machine keeps its choice for a whole visit?',
     pages: 17,
   },
   {
     slug: 'evidence-a-simulator-can-leave',
     title: 'How much evidence can a simulator leave?',
-    line: 'Exact rates for how fast evidence piles up against a restricted simulator, a hard ceiling when the difference lives in one shared world, and what survives optional stopping.',
+    line: 'More observations can reveal which coin you drew. They can only tell you so much about the inventory it came from. How much would you pay for another draw?',
     pages: 19,
   },
   {
     slug: 'identifiability-and-randomness-as-resources',
     title: 'Identification, evidence caps, and the price of shared randomness',
-    line: 'What an observable law can pin down is a different question from what evidence or a fair coin can buy. Three exact finite answers.',
+    line: 'Two observations can leave different hidden models tied. How many fair bits would it take to build two such games, and when would they diverge?',
     pages: 19,
   },
 ];
@@ -176,21 +183,34 @@ export default function SimulationPage() {
         </Instrument>
       </Section>
 
+      <Section n="05" label="new experiment" title="When should you leave the room?">
+        <P>Each room has one coin. Its chance of heads is ⅛, ⅜, ⅝ or ⅞. Game A stocks those coins in counts of 1, 9, 3 and 3. Game B reverses the counts. Entering draws a fresh coin from the same inventory.</P>
+        <P>Both games give you heads half the time. Both give you two heads 19 times in 64. Only the third flip starts to separate them. Stay forever and you learn the coin’s bias, but you’ve still sampled the inventory just once.</P>
+        <Instrument how="Drag the slider to choose a fixed visit length. Add recording errors or charge for each new room. Run a blind trial to see one random path." reveals="The dashed line uses the outcomes to decide when to leave. Try 50% flips to erase the difference entirely.">
+          <ResetLab />
+        </Instrument>
+        <P>In 10,000 clean runs with free visits and 512 reads each, following the current leader identified the game 98.15% of the time. Resetting every 20 reads scored 96.8%. These are simulated games with a reset button. We have no such button for our universe.</P>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <Chip name="working paper ↗" href={PDF+'when-to-reset.pdf'} />
+          <Chip name="results · CSV" href={REPO+'/blob/main/paper/when-to-reset/race.csv'} />
+          <Chip name="policies · JSON" href={import.meta.env.BASE_URL+'data/simulation/reset.json'} />
+        </div>
+      </Section>
+
       <section className="page">
         <Rule />
         <div className="grid gap-6 md:grid-cols-12">
           <Reveal from="left" className="label md:col-span-3">
-            <span className="text-phos">05</span>
+            <span className="text-phos">06</span>
             <span className="mx-2 text-faint">·</span>
             papers
           </Reveal>
           <div className="md:col-span-9">
             <h2 className="display text-[34px] leading-[1.08] sm:text-[46px]">
-              <Decode text="Three papers" delay={0.1} />
+              <Decode text="Four papers" delay={0.1} />
             </h2>
             <P>
-              Every number above comes from a public claim ledger: each statement has an ID, a type, and a script that re-checks it. The papers say only what the ledger
-              proves, and each one ends with what it doesn’t.
+              The newest paper connects three earlier results. The public ledger records the checks and assumptions. The blind trials are separate Monte Carlo estimates.
             </P>
             <ul className="mt-10">
               {simPapers.map((p) => (

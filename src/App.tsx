@@ -490,7 +490,7 @@ function SimPortal() {
         <RenderField className="absolute inset-0 opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
         <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--c-void)/0.94)_0%,rgb(var(--c-void)/0.7)_45%,transparent_80%)]" />
         <span className="relative flex h-full max-w-[560px] flex-col justify-end p-6 sm:p-9">
-          <span className="label text-phos">three papers · simulation-theory</span>
+          <span className="label text-phos">four papers · simulation-theory</span>
           <span className="display mt-3 text-[30px] leading-[1.08] transition-colors group-hover:text-phos sm:text-[40px]">Does the world render when nobody’s looking?</span>
           <span className="mt-3 text-[13px] leading-[1.8] text-dim">What a cheap simulator would give away, tested on NIST’s randomness beacon and the Delft Bell test.</span>
           <span className="label mt-5 text-bone">
