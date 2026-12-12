@@ -19,8 +19,8 @@ const simPapers = [
   {
     slug: 'when-to-reset',
     title: 'When to reset a simulated world',
-    line: 'Working paper · Two games agree on singles and pairs. A third flip breaks the tie. Why does the best fixed rule stay for twenty?',
-    pages: 5,
+    line: 'Revised working paper · Three reads separate the games. The most efficient fixed visit lasts 20 reads with clean observations and 377 when 37.5% of the answers flip.',
+    pages: 10,
   },
   {
     slug: 'pricing-a-bell-simulator',
@@ -189,8 +189,17 @@ export default function SimulationPage() {
         <Instrument how="Drag the slider to choose a fixed visit length. Add recording errors or charge for each new room. Run a blind trial to see one random path." reveals="The dashed line uses the outcomes to decide when to leave. Try 50% flips to erase the difference entirely.">
           <ResetLab />
         </Instrument>
+        <figure className="mt-10 max-w-[720px]">
+          <a href={PDF+'when-to-reset.pdf#page=5'} className="block">
+            <img className="w-full" src={PDF+'reset-horizon.webp'} alt="At 37.5% recording error, the best fixed visits last 377, 386 and 411 reads for opening costs of 0, 8 and 32." loading="lazy" />
+          </a>
+          <figcaption className="mt-4 text-[13px] leading-6 text-dim">
+            <span className="text-phos">Figure 3 · Beyond 128 reads.</span> The shaded region is the slider’s range. With 37.5% noise and free resets, the fixed schedule keeps improving until 377 reads. The adaptive comparison above gives both rules the same 128-read limit.
+          </figcaption>
+        </figure>
         <P>In 10,000 clean runs with free visits and 512 reads each, following the current leader identified the game 98.15% of the time. Resetting every 20 reads scored 96.8%. These are simulated games with a reset button. We have no such button for our universe.</P>
         <div className="mt-6 flex flex-wrap gap-2">
+          <Chip name="seven figures ↗" href={REPO+'/tree/main/paper/when-to-reset/figures'} />
           <Chip name="working paper ↗" href={PDF+'when-to-reset.pdf'} />
           <Chip name="results · CSV" href={REPO+'/blob/main/paper/when-to-reset/race.csv'} />
           <Chip name="policies · JSON" href={import.meta.env.BASE_URL+'data/simulation/reset.json'} />
