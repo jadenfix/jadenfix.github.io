@@ -97,5 +97,38 @@ export default function ResetLab() {
     </label>
     <p className="mt-3 text-sm leading-6 text-dim">{top ? <>Best fixed length in this sweep is <button className="link-u text-ice" onClick={()=>setLength(row.best)}>{row.best} reads</button>. Adaptive visits average {row.reads.toFixed(2)} reads under A and earn {(100*(top/rates[row.best]-1)).toFixed(1)}% more evidence per cost unit than the best fixed rule.</> : 'Every answer is now a fair coin. No schedule can distinguish the inventories.'}</p>
     <Trial key={flip+'-'+cost} row={row} />
+    <Retention />
+  </div>;
+}
+
+
+// Column-major percentages from simulation-theory/receipts/retention.csv.
+const accuracy = [50.0, 50.0, 56.56, 60.53, 63.93, 50.45, 52.28, 56.96, 60.82, 63.93, 51.94, 54.68, 58.23, 61.39, 63.93, 55.04, 57.79, 60.27, 62.16, 63.93, 63.93, 63.93, 63.93, 63.93, 63.93];
+
+function Retention() {
+  const [selected, select] = useState(15);
+  const spacing = 2 ** (selected % 5);
+  const keep = Math.floor(selected / 5) * 25;
+  return <div className="mt-7 border-t border-line pt-5">
+    <div className="label text-phos">Follow-up · What if the reset sticks?</div>
+    <p className="mt-3 text-xs leading-6 text-dim">A separate test with 16 clean reads and free visits. Each requested reset may secretly keep the coin. Pick a cell to see the best possible accuracy when you know how often the button sticks.</p>
+    <div className="mt-5 text-right text-xs text-ice">Chance of keeping the coin →</div>
+    <div className="mt-2 grid grid-cols-6 items-center gap-1 text-center text-[10px] tabular-nums sm:text-xs">
+      <span>Every</span>
+      {[0,25,50,75,100].map(v=><span className="py-2 text-dim" key={v}>{v}%</span>)}
+      {[1,2,4,8,16].map((m,i)=><div className="contents" key={m}>
+        <span className="text-dim">{m}×</span>
+        {[0,1,2,3,4].map(j=>{
+          const id = 5*j+i;
+          return <button key={id} aria-label={'Every '+m+' reads, '+25*j+'% retention, '+accuracy[id]+'% accuracy'} aria-pressed={selected===id}
+            className={'relative min-h-11 border '+(selected===id?'border-phos':'border-transparent')} onClick={()=>select(id)}>
+            <span className="absolute inset-0 bg-ice" style={{opacity:(accuracy[id]-50)/48}} />
+            <span className="relative">{accuracy[id].toFixed(2)}</span>
+          </button>;
+        })}
+      </div>)}
+    </div>
+    <p className="mt-4 text-sm leading-6" aria-live="polite">{spacing===16?'No reset before the end':('Reset every '+spacing+(spacing===1?' read':' reads')+' with '+keep+'% retention')} · <span className="text-phos">{accuracy[selected].toFixed(2)}% accuracy</span></p>
+    <p className="mt-2 text-xs leading-6 text-dim">Read down for longer visits. A working reset after every flip leaves you guessing. A sticky one sometimes gives you three flips of the same coin, enough to leave a trace. Each cell covers all 65,536 possible sequences. <a className="link-u text-ice" href="https://github.com/jadenfix/simulation-theory/blob/main/docs/retention.md">See the calculation ↗</a></p>
   </div>;
 }
